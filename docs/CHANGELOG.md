@@ -182,6 +182,18 @@
 - **改法**　`.moon` 补 `text-indent:.4em`，与 `h1` 同法。只改一处，不动字号、字距与结构。
 - 字节 167,880 → 167,897。文档中现况值已同步；`CHANGELOG` 第二十六轮与 `DOC-AUDIT` 第三十五条记的是当时值，不动。
 
+**第二十九轮 · 按互动应用规范适配与打包（2026-12-06）**
+
+作者取小米浏览器互动应用开发规范（developer-skill v1.6）校验本作，按清单修复并出发布包。
+
+- **校验**　入口、路径、禁止文件、外部依赖四项本就合规：`index.html` 在根，无绝对路径与 `../`，无符号链接，无重名与大小写冲突，无外链、无 `fetch`、无统计与登录。包体 86 件、1.74 MB（解压），远低于 300 件与 50 MB。
+- **补的两处**　① `viewport` 补 `viewport-fit=cover`，`env(safe-area-inset-*)` 才生效。② 加 `--host-top-safe` 与 `--safe-bottom` 两个变量，值取 `calc(clamp(64px,16.5vw,76px) + env(safe-area-inset-top,0px))`，`>760px` 归零。
+- **让位三处**　页头 `padding-top` 改 `max(64px,var(--host-top-safe))`（手机断点同法，44px 那档同）；遮罩内边距改 `max(24px,…) 24px max(20px,var(--safe-bottom))`，专供宿主返回键热区；正文底部加 `--safe-bottom`。宿主按钮压住的正是页头题花与弹层关闭键。
+- **两张弹层的高度**　`max-height:88vh` 改 `min(88vh,100%)`，读法层 `height:88vh` 改 `min(88vh,100%)`，手机档同。遮罩加了顶部内边距之后，写死 `vh` 会顶出可视区，改成按容器百分比取小值。
+- **不动者**　背景与 `.stars` 本就从 `inset:0` 通顶，不做 `body` 外边距，故无断层；无 `@keyframes`，无音频，无拖动手势，故「页面不可见暂停动画」与 `touch-action:none` 两项不适用；竖屏作品，不引 `landscape-shim.js`。
+- **产物**　`app-release.zip`：86 件，1,537,562 字节，根目录即入口，去 `.nojekyll` 与点文件。
+- 字节 167,897 → 168,361。文档现况值同步。
+
 ---
 
 ## 数字看变化
