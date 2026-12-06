@@ -1,0 +1,61 @@
+name: Deploy 月山 · 遗响
+
+# 为什么走 Actions 而不是「Settings → Pages → Deploy from branch」：
+# 本仓库里除站点外还有 _sources/、docs/ 与若干 .before_* 备份，
+# 其中包含 448 条改版前的旧英译与源译本抓取。按分支直接发布，
+# 整个仓库都会成为可下载的站点内容，等于把重写前的译本一起公开。
+# 这里只发布 _pack.js 打出来的 _dist/（87 个文件），白名单之外一律不上线。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 先验后发：三套检查任一失败就不发布
+      - name: 自检（交互回归 / 数据一致性）
+        run: |
+          node _run.js
+          node _sources/_audit.js
+          node _sources/_chkinline.js
+
+      - name: 打包白名单
+        run: node _pack.js
+
+      # 本仓库须先在 Settings → Pages → Source 选「GitHub Actions」一次。
+      # 未启用时此步返回 404（Get Pages site failed）；
+      # 加 enablement: true 也无效，GITHUB_TOKEN 建不了 Pages 站点
+      # （Resource not accessible by integration），那是仓库管理员的权限。
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

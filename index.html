@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>月山 · 遗响</title>
+<meta name="description" content="月山：遗响。伟特塔罗 78 张、六十四卦 64 卦，牌义与卦辞、爻辞皆附中文今译与英文；另有塔罗、易经、合参三本答案之书，在浏览器本地点开即抽，不联网、不留记录。">
+<meta name="author" content="月山">
+<meta name="theme-color" content="#0a0910">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<!-- 社交预览：og.png 与本页同目录。正式部署后把 og:image 与 twitter:image 换成绝对地址 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="月山">
+<meta property="og:title" content="月山 · 遗响">
+<meta property="og:description" content="伟特塔罗 78 张、六十四卦 64 卦，牌义与卦辞、爻辞皆附今译与英文；塔罗、易经、合参三本答案之书，本地点开即抽。">
+<meta property="og:image" content="og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="月山 · 遗响">
+<meta name="twitter:description" content="伟特塔罗 78 张、六十四卦 64 卦，牌义与卦辞、爻辞皆附今译与英文；塔罗、易经、合参三本答案之书，本地点开即抽。">
+<meta name="twitter:image" content="og.png">
+<style>
+  :root{
+    --bg:#0a0910;--panel:#14111d;
+    --gold:#c9a24d;--gold-soft:#d8bd7e;
+    --line:rgba(201,162,77,.22);--line-strong:rgba(201,162,77,.45);
+    --text:#e9e4d9;--text-2:#a49c8e;--text-3:#857d6f;
+    --purple:#7b5ea7;
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif SC","STSong",serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(123,94,167,.20), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 10% 110%, rgba(201,162,77,.08), transparent 60%),
+      var(--bg);
+    color:var(--text);font-family:var(--serif);line-height:1.9;min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,.35), transparent),
+      radial-gradient(1px 1px at 46% 12%, rgba(255,255,255,.45), transparent),
+      radial-gradient(1px 1px at 68% 44%, rgba(255,255,255,.30), transparent),
+      radial-gradient(1px 1px at 82% 76%, rgba(255,255,255,.40), transparent),
+      radial-gradient(1px 1px at 92% 22%, rgba(255,255,255,.30), transparent),
+      radial-gradient(1px 1px at 6% 88%, rgba(255,255,255,.35), transparent),
+      radial-gradient(1px 1px at 55% 92%, rgba(255,255,255,.25), transparent);
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px 80px}
+
+  header{padding:64px 0 30px;text-align:center;position:relative}
+  .moon{font-size:20px;color:var(--gold);letter-spacing:.4em;opacity:.85;margin-bottom:16px;display:block}
+  h1{margin:0;font-size:clamp(30px,6vw,44px);font-weight:400;letter-spacing:.34em;text-indent:.34em}
+  h1 .h-en{display:block;margin-top:8px;font-size:11px;letter-spacing:.34em;color:var(--text-3);opacity:.78;text-indent:.34em}
+
+  /* ---------- 主切换 ---------- */
+  .tabs{display:flex;justify-content:center;gap:0;margin:32px 0 0;border-top:1px solid rgba(201,162,77,.12);border-bottom:1px solid rgba(201,162,77,.12)}
+  .tab{flex:1;max-width:200px;background:none;border:none;cursor:pointer;font-family:var(--serif);
+    padding:16px 6px;color:var(--text-3);font-size:13.5px;letter-spacing:.18em;position:relative;transition:.25s}
+  .tab em{display:block;font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--text-3);opacity:.68;margin-top:3px}
+  .tab:hover{color:var(--gold-soft)}
+  .tab.on{color:var(--gold-soft)}
+  .tab.on::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-1px;width:38px;height:1px;background:var(--gold)}
+
+  /* ---------- 筛选 ---------- */
+  .bar{position:sticky;top:0;z-index:20;padding:13px 0;margin:0 -20px;
+    background:linear-gradient(to bottom, rgba(10,9,16,.97) 60%, rgba(10,9,16,.93));
+    backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,162,77,.10)}
+  .bar-in{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .chip{font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;padding:6px 14px;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--text-2);border:1px solid rgba(201,162,77,.18);transition:.25s;display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1.3}
+  .chip em{font-style:normal;font-size:9px;letter-spacing:.05em;color:var(--text-3);opacity:.78;text-transform:uppercase}
+  .chip[data-f="wands"],.chip[data-f="cups"],.chip[data-f="swords"],.chip[data-f="pentacles"]{min-width:58px}
+  .chip[data-g^="上"]{min-width:60px}
+  /* 三本答案之书：等宽、居中、内边距放宽 */
+  #view-answers .bar-in{justify-content:center;gap:12px}
+  .chip[data-a]{flex:1 1 0;min-width:0;max-width:180px;padding:10px 20px;gap:5px;letter-spacing:.14em}
+  .chip[data-a] em{letter-spacing:.06em;white-space:nowrap}
+  .chip.on em{color:var(--gold-soft);opacity:.88}
+  .chip:hover{color:var(--gold-soft);border-color:rgba(201,162,77,.38)}
+  .chip.on{background:rgba(201,162,77,.13);color:var(--gold-soft);border-color:rgba(201,162,77,.5)}
+  .search{margin-left:auto;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .search-box{position:relative}
+  .search-field{font-family:var(--serif);font-size:13px;letter-spacing:.05em;background:rgba(255,255,255,.03);
+    border:1px solid rgba(201,162,77,.18);color:var(--text);padding:4px 13px 4px 29px;border-radius:999px;width:230px;outline:none;transition:.25s;
+    min-height:15px;line-height:1.5;cursor:text;white-space:nowrap;overflow:hidden}
+  .search-field:focus{border-color:rgba(201,162,77,.45);width:270px}
+  .search-field:empty::before{content:attr(data-ph);color:var(--text-3);letter-spacing:.1em}
+  .search-field:empty::after{content:attr(data-en);display:block;font-size:9px;letter-spacing:.05em;color:var(--text-3);opacity:.7;text-transform:uppercase}
+  .search-box::before{content:"⌕";position:absolute;left:11px;top:14px;transform:translateY(-50%);color:var(--text-3);font-size:14px}
+
+  .sec{margin:48px 0 20px;display:flex;align-items:baseline;gap:13px}
+  .sec h2{margin:0;font-size:14.5px;font-weight:400;letter-spacing:.24em;color:var(--gold-soft)}
+  .sec em{font-style:normal;font-size:11px;color:var(--text-3);letter-spacing:.14em}
+  .sec::after{content:"";flex:1;height:1px;background:linear-gradient(to right,var(--line),transparent)}
+
+  /* ---------- 塔罗网格 ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
+  .card{position:relative;padding:14px 10px 14px;cursor:pointer;overflow:hidden;
+    background:linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,.008));
+    border:1px solid var(--line);border-radius:3px;transition:.3s cubic-bezier(.2,.7,.3,1);
+    display:flex;flex-direction:column;align-items:center;text-align:center}
+  .card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(201,162,77,.10);border-radius:2px;pointer-events:none;transition:.3s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(201,162,77,.5);background:linear-gradient(160deg,rgba(201,162,77,.09),rgba(123,94,167,.06))}
+  .card:hover::before{inset:8px;border-color:rgba(201,162,77,.22)}
+  .num{font-size:10.5px;letter-spacing:.22em;color:var(--text-3);margin-bottom:8px;min-height:14px}
+  .thumb{position:relative;width:76px;margin:0 auto 10px;aspect-ratio:146/267}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px;
+    border:1px solid rgba(201,162,77,.34);box-shadow:0 6px 16px rgba(0,0,0,.5);transition:.3s}
+  .card:hover .thumb img{transform:translateY(-2px);border-color:rgba(201,162,77,.62);box-shadow:0 10px 22px rgba(0,0,0,.6)}
+  .thumb .glyph{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-size:22px;color:var(--gold);opacity:.75}
+  .thumb.noimg .glyph{display:flex}
+  .thumb.noimg img{display:none}
+  .glyph{font-size:20px;color:var(--gold);opacity:.75;margin-bottom:10px;line-height:1}
+  .cname{font-size:14.5px;letter-spacing:.08em;color:var(--text);margin-bottom:6px}
+  .ckey{font-size:10.5px;color:var(--text-3);letter-spacing:.05em;line-height:1.6}
+  .ckey-en{display:block;margin-top:3px;font-size:9.5px;color:var(--text-3);opacity:.83;letter-spacing:.03em;line-height:1.5}
+
+  /* ---------- 卦网格 ---------- */
+  .grid-hex{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+  .hex{position:relative;cursor:pointer;padding:16px 10px 14px;border:1px solid var(--line);border-radius:3px;
+    background:linear-gradient(160deg, rgba(255,255,255,.03), rgba(255,255,255,.006));
+    display:flex;flex-direction:column;align-items:center;gap:9px;transition:.3s cubic-bezier(.2,.7,.3,1)}
+  .hex:hover{transform:translateY(-3px);border-color:rgba(201,162,77,.5);background:linear-gradient(160deg,rgba(201,162,77,.09),rgba(123,94,167,.05))}
+  .hex .bars{display:flex;flex-direction:column;gap:2.5px;width:44px}
+  .hex .ln{height:3px;background:rgba(201,162,77,.72);border-radius:1px}
+  .hex .ln.yin{background:linear-gradient(to right,rgba(201,162,77,.72) 0 44%,transparent 44% 56%,rgba(201,162,77,.72) 56% 100%)}
+  .hex .hn{font-size:14px;letter-spacing:.1em;color:var(--text)}
+  .hex .hen{font-size:9px;color:var(--text-3);opacity:.88;letter-spacing:.02em;margin-top:3px;line-height:1.4}
+  .hex .hs{font-size:10px;color:var(--text-3);letter-spacing:.08em}
+  .hex .hnum{font-size:9.5px;color:var(--text-3);opacity:.7;letter-spacing:.14em}
+
+  /* ---------- 答案之书 ---------- */
+  .ask{max-width:560px;margin:60px auto 0;text-align:center}
+  .ask h2{margin:0 0 8px;font-size:20px;font-weight:400;letter-spacing:.2em;color:#f0ebdf}
+  .ask h2 .a-en{display:block;margin-top:6px;font-size:10px;letter-spacing:.24em;color:var(--text-3);opacity:.78;text-transform:uppercase}
+  .ask p.lead{margin:0 0 30px;font-size:12.5px;color:var(--text-3);letter-spacing:.12em}
+  .ask p.lead .lead-en{display:block;margin-top:4px;font-size:10px;letter-spacing:.05em;color:var(--text-3);opacity:.73}
+  .ask-input{width:100%;font-family:var(--serif);font-size:14px;letter-spacing:.06em;text-align:center;
+    background:rgba(255,255,255,.03);border:1px solid rgba(201,162,77,.22);color:var(--text);
+    padding:9px 18px;border-radius:3px;outline:none;transition:.25s;cursor:text;min-height:18px;line-height:1.5;box-sizing:border-box}
+  .ask-input:focus{border-color:rgba(201,162,77,.5);background:rgba(201,162,77,.05)}
+  .ask-input:empty::before{content:attr(data-ph);color:var(--text-3)}
+  .ask-input:empty::after{content:attr(data-en);display:block;font-size:9px;letter-spacing:.05em;color:var(--text-3);opacity:.7;text-transform:uppercase}
+  .draw{margin:22px 0 0;font-family:var(--serif);font-size:13px;letter-spacing:.26em;cursor:pointer;
+    background:rgba(201,162,77,.10);color:var(--gold-soft);border:1px solid rgba(201,162,77,.45);
+    padding:12px 34px;border-radius:2px;transition:.25s}
+  .draw em{display:block;margin-top:3px;font-style:normal;font-size:9px;letter-spacing:.2em;color:var(--text-3);opacity:.88;text-transform:uppercase}
+  .draw:hover{background:rgba(201,162,77,.20);color:#f1e3bd}
+  .askQ{margin:0 0 22px;font-size:12.5px;letter-spacing:.12em;color:var(--gold-soft);opacity:0;transition:.3s}
+  .askQ.show{opacity:1}  .answer{margin:0 auto;max-width:520px;min-height:120px;display:flex;align-items:center;justify-content:center;
+    padding:30px 24px;border-top:1px solid rgba(201,162,77,.18);border-bottom:1px solid rgba(201,162,77,.18);
+    opacity:0;transform:translateY(8px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+  .answer.show{opacity:1;transform:none}
+  .answer .txt{font-size:19px;line-height:2.1;letter-spacing:.12em;color:#f0e9da;text-align:center;white-space:pre-line}
+  .a-quote{display:block;font-size:19px;line-height:2.05;letter-spacing:.12em;color:#f0e9da}
+  .a-en{display:block;margin-top:8px;font-size:13px;line-height:1.9;letter-spacing:.02em;color:var(--text-3)}
+  .a-read{display:block;margin-top:12px;font-size:13.5px;line-height:2;letter-spacing:.04em;color:var(--text-2)}
+  .a-note{display:block;margin-top:16px;padding-top:13px;border-top:1px solid rgba(201,162,77,.16);
+    font-size:11.5px;line-height:1.9;letter-spacing:.14em;color:var(--text-3)}
+  .a-note i{display:block;margin-top:3px;font-style:normal;font-size:10px;line-height:1.7;
+    letter-spacing:.01em;color:var(--text-3);opacity:.78}
+  /* 提示与空态：中文一句，英文小字在下 */
+  .askQ .q-en{display:block;margin-top:3px;font-size:10px;letter-spacing:.02em;
+    color:var(--text-3);opacity:.83;text-transform:none}
+  .empty{margin:80px 0;text-align:center;color:var(--text-3);letter-spacing:.2em}
+  .empty span{display:block;margin-top:6px;font-size:9.5px;letter-spacing:.12em;
+    color:var(--text-3);opacity:.68;text-transform:uppercase}
+  .howto{max-width:620px;margin:70px auto 0;padding-top:34px;border-top:1px solid rgba(201,162,77,.16)}
+  .howto-h{font-size:11px;letter-spacing:.42em;color:var(--gold-soft);opacity:.85;text-align:center;margin-bottom:28px}
+  .howto-h .howto-en{display:block;margin-top:6px;font-size:9px;letter-spacing:.18em;color:var(--text-3);opacity:.78;text-transform:uppercase}
+  .hc{max-width:560px;margin:0 auto;text-align:center}
+  .hc h3{margin:0 0 15px;padding-bottom:9px;font-size:13px;font-weight:400;letter-spacing:.14em;
+    color:#e6dcc4;border-bottom:1px solid rgba(201,162,77,.14);text-align:center}
+  .hc h3 em{font-style:normal;font-size:10.5px;letter-spacing:.16em;color:var(--text-3);margin-left:9px}
+  .hc h3 .hc-en{display:block;margin-top:2px;font-size:9px;letter-spacing:.1em;color:var(--text-3);opacity:.73;text-transform:uppercase}
+  .hc ol{margin:0;padding:0;list-style:none;font-size:12px;line-height:2.05;letter-spacing:.02em;color:var(--text-2)}
+  .hc li{margin-bottom:8px}
+  .hc li:last-child{margin-bottom:0}
+  .hc li .hc-en{display:block;font-size:10px;line-height:1.7;letter-spacing:.02em;color:var(--text-3);opacity:.78}
+  .hc b{font-weight:400;color:#ded3b8}
+  .hc-lead{margin:0 auto 18px;max-width:480px;font-size:12.5px;line-height:1.95;letter-spacing:.2em;
+    color:var(--gold-soft);opacity:.92}
+  .hc-lead span{display:block;margin-top:3px;font-size:10px;line-height:1.7;letter-spacing:.02em;
+    color:var(--text-3);opacity:.78;text-transform:none}
+  .hdist{margin-top:28px;padding:14px 16px;border:1px solid rgba(201,162,77,.12);border-radius:2px;
+    font-size:11.5px;line-height:2;letter-spacing:.06em;color:var(--text-3);text-align:center}
+  .hdist span{color:#c9bda0}
+  .hdist .hdist-en{display:block;font-size:9px;letter-spacing:.14em;color:var(--text-3);opacity:.73;text-transform:uppercase;margin-bottom:2px}
+  .hdist .hdist-pct{display:block;font-size:9px;line-height:1.8;letter-spacing:.02em;color:var(--text-3);opacity:.55}
+  .ansMeta{margin-top:20px;font-size:11px;letter-spacing:.22em;color:var(--text-3);text-align:center;min-height:18px}
+
+  /* ---------- 说明入口与说明弹窗 ---------- */
+  .intro-link{margin:14px auto 0;display:inline-flex;flex-direction:column;align-items:center;gap:3px;
+    font-family:var(--serif);font-size:10.5px;letter-spacing:.18em;color:var(--text-3);
+    background:none;border:1px solid rgba(201,162,77,.20);border-radius:999px;padding:5px 18px;
+    cursor:pointer;transition:.25s;opacity:.9}
+  .intro-link em{font-style:normal;font-size:8px;letter-spacing:.12em;color:var(--text-3);opacity:.73;text-transform:uppercase}
+  .intro-link:hover{border-color:rgba(201,162,77,.45);background:rgba(201,162,77,.06);color:var(--gold-soft)}
+  .in-h{margin:26px 0 12px;padding-bottom:8px;font-size:10.5px;letter-spacing:.34em;color:var(--gold-soft);
+    border-bottom:1px solid rgba(201,162,77,.16)}
+  .in-h em{font-style:normal;margin-left:9px;font-size:9px;letter-spacing:.14em;color:var(--text-3);opacity:.78;text-transform:uppercase}
+  .in-p{margin:0 0 10px;font-size:12.5px;line-height:2;letter-spacing:.03em;color:var(--text-2)}
+  .in-p b{font-weight:400;color:#ded3b8;letter-spacing:.1em}
+  .in-p .in-en,.in-list li .in-en,.in-table .in-en{display:block;font-size:10px;line-height:1.7;
+    letter-spacing:.01em;color:var(--text-3);opacity:.78;margin-top:2px}
+  .in-list{list-style:none;margin:0;padding:0;counter-reset:in}
+  .in-list li{counter-increment:in;position:relative;padding-left:24px;margin-bottom:9px;
+    font-size:12.5px;line-height:1.95;letter-spacing:.03em;color:var(--text-2)}
+  .in-list li::before{content:counter(in);position:absolute;left:0;top:1px;font-size:10px;
+    letter-spacing:.08em;color:var(--gold-soft);opacity:.85}
+  .in-table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.8;color:var(--text-2)}
+  .in-table th{font-weight:400;font-size:9.5px;letter-spacing:.18em;color:var(--text-3);
+    text-align:left;padding:0 10px 7px 0;border-bottom:1px solid rgba(201,162,77,.16)}
+  .in-table td{padding:9px 10px 9px 0;border-bottom:1px solid rgba(201,162,77,.08);vertical-align:top}
+  .in-table td:first-child{white-space:nowrap;letter-spacing:.1em;color:var(--gold-soft)}
+  .in-table td:nth-child(2){white-space:nowrap;color:#ded3b8}
+  .in-table .in-en{margin-top:1px}
+  .in-table th .in-en{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:2px}
+
+  /* ---------- 抽签结果的去向 ---------- */
+  .ansLinks{margin-top:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+  .ansLinks:empty{display:none}
+  .ans-link{font-family:var(--serif);font-size:11px;letter-spacing:.16em;color:var(--gold-soft);
+    background:none;border:1px solid rgba(201,162,77,.24);border-radius:999px;padding:6px 16px;
+    cursor:pointer;transition:.25s;text-decoration:none;display:inline-block}
+  .ans-link span{font-size:8.5px;letter-spacing:.1em;color:var(--text-3);opacity:.78;
+    margin-left:6px;text-transform:uppercase}
+  .ans-link:hover{border-color:rgba(201,162,77,.5);background:rgba(201,162,77,.09)}
+  .share-sheet{position:relative;width:100%;max-width:min(84vw,400px,calc((100vh - 220px) * 0.75));padding:14px 14px 16px;
+    background:linear-gradient(170deg,#171321,#0d0b13 60%);border:1px solid rgba(201,162,77,.32);
+    border-radius:4px;box-shadow:0 30px 90px rgba(0,0,0,.7);max-height:calc(100vh - 48px);overflow-y:auto}
+  .share-sheet img{display:block;width:100%;height:auto;border:1px solid rgba(201,162,77,.16);border-radius:2px}
+  .share-tip{margin:12px 0 0;font-size:11px;line-height:1.8;letter-spacing:.1em;color:var(--text-3);text-align:center}
+  .share-tip span{display:block;font-size:9.5px;opacity:.7;letter-spacing:.02em}
+  .share-dl{margin:12px auto 0;display:block;width:fit-content;text-align:center}
+  /* 兜底提示条：仅在跳转/存图失败时出现，正常使用不可见 */
+  .toast{position:fixed;left:50%;bottom:28px;z-index:200;max-width:min(86vw,440px);
+    padding:10px 20px;border-radius:999px;background:rgba(23,19,33,.97);
+    border:1px solid rgba(201,162,77,.34);box-shadow:0 18px 44px rgba(0,0,0,.6);
+    font-family:var(--serif);font-size:11.5px;line-height:1.6;letter-spacing:.1em;
+    color:var(--gold-soft);text-align:center;pointer-events:none;
+    opacity:0;transform:translateX(-50%) translateY(10px);transition:opacity .28s,transform .28s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast .toast-en{display:block;margin-top:3px;font-size:9.5px;line-height:1.6;
+    letter-spacing:.02em;color:var(--text-3);opacity:.92}
+  /* 合参卡片上的双向标签 */
+  .pc-open{display:block;width:100%;text-align:left;padding:0;margin-bottom:1px;cursor:pointer;
+    font-family:var(--serif);font-size:10px;letter-spacing:.1em;color:var(--text-3);opacity:.85;
+    background:none;border:none;transition:.2s}
+  .pc-open::after{content:" ›";opacity:.45}
+  .pc-open:hover{color:var(--gold-soft);opacity:1}
+  .yaoitem.focus{background:rgba(201,162,77,.07);box-shadow:inset 2px 0 0 rgba(201,162,77,.5)}
+
+  /* ---------- 答案之书全量列举 ---------- */
+  .olistwrap{margin-top:40px;padding-top:30px;border-top:1px solid rgba(201,162,77,.14)}
+  .olist-h{font-size:11px;letter-spacing:.3em;color:var(--text-3);text-align:center;margin:0 0 22px}
+  .olist-h b{font-weight:400;color:var(--gold-soft)}
+  .olist-h .olist-en{display:block;margin-top:4px;font-size:9px;letter-spacing:.18em;color:var(--text-3);opacity:.73;text-transform:uppercase}
+  /* 三本全量列举：一律一行两个，宽度由卡片内容定，不随书本改列数 */
+  .olist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .oitem{padding:9px 11px;border:1px solid rgba(201,162,77,.12);border-radius:2px;
+    background:rgba(255,255,255,.012);font-size:12px;line-height:1.7;color:var(--text-2);letter-spacing:.03em}
+  /* 卦辞卡：与六爻区分，左侧一道金线 */
+  .oitem.oitem-text{border-left:2px solid rgba(201,162,77,.42);background:rgba(201,162,77,.035)}
+  .oitem.oitem-text .ot em{color:var(--gold-soft)}
+  .oitem .ot{display:flex;align-items:flex-start;gap:10px;font-size:11px;letter-spacing:.12em;color:var(--gold-soft);margin-bottom:3px}
+  .oitem .ot .ot-name{flex:1;min-width:0}
+  .oitem .ot .ot-name i{display:block;font-style:normal;font-size:9px;letter-spacing:.04em;color:var(--text-3);opacity:.78;margin-top:1px}
+  .oitem .ot em{font-style:normal;color:var(--text-3);font-size:10px;letter-spacing:.1em;white-space:nowrap}
+  .oitem .ot em i{display:block;font-style:normal;font-size:9px;letter-spacing:.03em;color:var(--text-3);opacity:.78;margin-top:1px}
+  .oitem .oen{display:block;margin-top:4px;font-size:10.5px;line-height:1.65;color:var(--text-3);opacity:.88;letter-spacing:.01em}
+  .oitem .or{display:block;font-size:11.5px;line-height:1.85;color:var(--text-3);margin-top:4px}
+
+  /* ---------- 合参答案之书 ---------- */
+  .a-pairline{display:block;margin:0 0 14px;font-size:15px;line-height:2;letter-spacing:.08em;color:#f0e9da}
+  .a-pairline:last-of-type{margin-bottom:0}
+  .a-pairline em{display:block;font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--text-3);margin-bottom:2px}
+  .a-pairline em i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.14em;line-height:1.7;
+    color:var(--text-3);opacity:.7;margin-top:1px;text-transform:uppercase}
+  .a-pairline b{display:block;margin-top:4px;font-weight:400;font-size:11.5px;line-height:1.8;
+    letter-spacing:.01em;color:var(--text-3);opacity:.85}
+  .a-basis{display:block;margin-top:16px;padding-top:12px;border-top:1px solid rgba(201,162,77,.16);
+    font-size:11px;letter-spacing:.16em;color:var(--text-3)}
+  .a-basis i{display:block;margin-top:3px;font-style:normal;font-size:10px;line-height:1.7;
+    letter-spacing:.02em;color:var(--text-3);opacity:.78}
+  /* 断：两条并置之后的归结，写在「合参依据」之上，比依据重一档 */
+  .a-verdict{display:block;margin:20px 0 0;padding:15px 18px 14px;border:1px solid rgba(201,162,77,.26);
+    border-left:2px solid rgba(201,162,77,.66);border-radius:2px;
+    background:linear-gradient(100deg,rgba(201,162,77,.085),rgba(201,162,77,.012) 72%)}
+  .a-verdict .av-k{display:block;margin-bottom:5px;font-size:9.5px;letter-spacing:.22em;
+    color:var(--gold-soft);opacity:.85}
+  .a-verdict .av-t{display:block;font-size:19px;line-height:1.72;letter-spacing:.13em;color:#f4e8c9}
+  .a-verdict i{display:block;margin-top:5px;font-style:normal;font-size:10.5px;line-height:1.7;
+    letter-spacing:.01em;color:var(--text-3);opacity:.74}
+  .ansMeta .meta-en{display:block;margin-top:3px;font-size:9px;letter-spacing:.16em;
+    color:var(--text-3);opacity:.66;text-transform:uppercase}
+  .pgroup{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px;
+    font-size:11.5px;letter-spacing:.26em;color:var(--gold-soft)}
+  .pgroup:first-child{margin-top:0}
+  .pgroup em{font-style:normal;font-size:9.5px;letter-spacing:.14em;color:var(--text-3);opacity:.83}
+  .pgroup::after{content:"";flex:1;height:1px;background:linear-gradient(to right,rgba(201,162,77,.18),transparent)}
+  .olist.oplist{gap:10px}
+  .pcard{padding:12px 14px 13px;border:1px solid rgba(201,162,77,.14);border-radius:3px;
+    background:rgba(255,255,255,.015);font-size:12px;line-height:1.75;letter-spacing:.03em;color:var(--text-2)}
+  .pc-top{display:flex;align-items:baseline;gap:9px;margin-bottom:9px}
+  .pc-name{font-size:12.5px;letter-spacing:.16em;color:#ded3b8}
+  .pc-name i{display:block;font-style:normal;font-size:8.5px;letter-spacing:.05em;line-height:1.6;
+    color:var(--text-3);opacity:.74;margin-top:1px;text-transform:none}
+  .pc-row{display:grid;grid-template-columns:16px 1fr;gap:8px;margin-bottom:7px;align-items:start}
+  .pc-tag{font-size:10.5px;color:var(--gold-soft);opacity:.75;text-align:center;line-height:1.9}
+  .pc-txt{min-width:0}
+  .pc-txt i{display:block;font-style:normal;font-size:10px;letter-spacing:.1em;color:var(--text-3);opacity:.92;margin-bottom:1px}
+  .pc-en{display:block;margin-top:2px;font-size:10px;line-height:1.62;letter-spacing:.01em;color:var(--text-3);opacity:.8}
+  .pc-basis{margin:8px 0 0;padding-top:7px;border-top:1px solid rgba(201,162,77,.10);
+    font-size:10.5px;letter-spacing:.06em;color:var(--text-3);opacity:.9}
+  /* 断：卡片里同样压在依据之上，加一层极淡金底，与依据分开 */
+  .pc-cut{margin:9px 0 0;padding:6px 9px;border-radius:2px;background:rgba(201,162,77,.065);
+    font-size:12px;line-height:1.7;letter-spacing:.05em;color:#f1e5c8}
+  .pc-cut .pc-cut-k{display:inline-block;margin-right:7px;font-size:9px;letter-spacing:.16em;
+    color:var(--gold-soft);opacity:.9}
+  .pc-cut .pc-cut-en{display:block;margin-top:2px;font-size:9.5px;line-height:1.6;
+    letter-spacing:.01em;color:var(--text-3);opacity:.7}
+
+  /* ---------- 弹层 ---------- */
+  .mask{position:fixed;inset:0;background:rgba(5,4,9,.86);backdrop-filter:blur(6px);z-index:100;
+    display:none;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .3s}
+  .mask.show{display:flex;opacity:1}
+  .sheet{position:relative;width:100%;max-width:660px;max-height:88vh;overflow-y:auto;
+    background:linear-gradient(170deg,#171321,#0d0b13 60%);border:1px solid rgba(201,162,77,.30);
+    border-radius:4px;padding:44px 42px 34px;box-shadow:0 30px 90px rgba(0,0,0,.7);
+    transform:translateY(14px) scale(.985);transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+  .mask.show .sheet{transform:none}
+  .sheet::-webkit-scrollbar{width:5px}
+  .sheet::-webkit-scrollbar-thumb{background:rgba(201,162,77,.30);border-radius:3px}
+  .close{position:absolute;right:18px;top:14px;width:32px;height:32px;border:none;background:none;cursor:pointer;
+    color:var(--text-3);font-size:22px;line-height:1;font-family:var(--serif);transition:.2s}
+  .close:hover{color:var(--gold-soft)}
+  .s-num{font-size:11px;letter-spacing:.3em;color:var(--text-3);margin-bottom:12px}
+  .s-name{font-size:26px;letter-spacing:.16em;margin:0 0 6px;font-weight:400;color:#f2ede2}
+  .s-en{font-size:12px;letter-spacing:.2em;color:var(--gold);opacity:.88;text-transform:uppercase;margin-bottom:20px}
+  .s-card{width:152px;margin:0 auto 20px;border:1px solid rgba(201,162,77,.36);border-radius:3px;
+    box-shadow:0 14px 34px rgba(0,0,0,.55);overflow:hidden;background:#000}
+  .s-card img{width:100%;display:block}
+  /* 牌图 + 画面 双栏 */
+  .s-head{display:grid;grid-template-columns:176px 1fr;gap:26px;align-items:start;margin-bottom:2px}
+  .s-head .s-card{width:176px;margin:0}
+  .s-meta{min-width:0}
+  .s-meta .s-num{margin-bottom:9px}
+  .s-meta .s-name{margin-bottom:4px}
+  .s-meta .s-en{margin-bottom:13px}
+  .s-meta .keys{margin-bottom:15px}
+  .sym-h{font-size:10.5px;letter-spacing:.26em;color:var(--text-3);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+  .sym-h .sym-en{font-size:9px;letter-spacing:.12em;color:var(--text-3);opacity:.78;text-transform:uppercase}
+  .sym-h::after{content:"";flex:1;height:1px;background:linear-gradient(to right,rgba(201,162,77,.18),transparent)}  .keys{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .key{font-size:11px;letter-spacing:.12em;color:var(--gold-soft);padding:4px 11px;border:1px solid rgba(201,162,77,.28);border-radius:999px}
+  .keys-en{margin:-8px 0 16px;font-size:11px;letter-spacing:.04em;color:var(--text-3);opacity:.88}
+  .block-h{font-size:11px;letter-spacing:.28em;color:var(--text-3);margin:24px 0 10px;display:flex;align-items:center;gap:10px}
+  .block-h .block-en{font-size:9px;letter-spacing:.12em;color:var(--text-3);opacity:.78;text-transform:uppercase}
+  .block-h::after{content:"";flex:1;height:1px;background:linear-gradient(to right,rgba(201,162,77,.20),transparent)}
+  .pos{font-size:13.5px;color:#cfc8ba;line-height:2.1;margin:0}
+  .pos-en{margin:10px 0 0;padding-top:10px;border-top:1px dashed rgba(201,162,77,.16);
+    font-size:12px;color:var(--text-3);line-height:1.9;letter-spacing:.02em}
+  .pos.posl{display:flex;flex-direction:column;gap:10px}
+  .pos.posl .li{display:block;padding-left:12px;line-height:1.95}
+  .pos.posl .li::before{content:"·";float:left;margin-left:-12px;color:var(--gold);opacity:.55}
+  .pos.posl .lb{color:var(--gold-soft)}
+  .sym{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .sym li{display:flex;gap:12px;align-items:baseline;font-size:12.5px;line-height:1.9;color:#c3bcaf}
+  .sym .st{flex:0 0 80px;color:var(--gold-soft);letter-spacing:0;opacity:.9;font-size:12px}
+  .sym .st .st-en{display:block;font-style:normal;font-size:9px;color:var(--text-3);opacity:.73;letter-spacing:.02em;margin-top:1px}
+  .sym .sv{flex:1;letter-spacing:.02em}
+  .sym .sv .sv-en{display:block;font-style:normal;font-size:10.5px;color:var(--text-3);opacity:.73;letter-spacing:.02em;line-height:1.6}
+  .poem{font-size:14.5px;line-height:2.5;color:#ddd6c7;letter-spacing:.06em;margin:0;white-space:pre-line}
+
+  /* ---------- 读法弹层 ---------- */
+  .read-btn{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0;cursor:pointer;
+    background:transparent;border:1px dashed rgba(201,162,77,.42);color:var(--text-2);
+    font-family:var(--serif);font-size:12px;letter-spacing:.14em;padding:6px 14px;border-radius:999px;transition:.25s;line-height:1.3}
+  .read-btn:hover{background:rgba(201,162,77,.10);color:var(--gold-soft);border-style:solid}
+  .read-btn em{font-style:normal;font-size:9px;letter-spacing:.05em;color:var(--text-3);opacity:.78;text-transform:uppercase}
+  .guide{display:flex;flex-direction:column;height:88vh;max-height:calc(100vh - 48px);overflow:hidden}
+  /* 中间层用 grid 两行（auto + minmax(0,1fr)）强制约束滚动区高度，不依赖 flex 链 */
+  #guideBody,#hexBody{display:grid;grid-template-rows:auto minmax(0,1fr);flex:1 1 0;min-height:0;height:100%}
+  .guide-head{min-height:0}
+  .guide-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    min-height:0;position:relative;margin-right:-12px;padding-right:12px}
+  .guide-scroll::-webkit-scrollbar{width:5px}
+  .guide-scroll::-webkit-scrollbar-thumb{background:rgba(201,162,77,.30);border-radius:3px}
+  .guide h2{font-size:20px;letter-spacing:.2em;margin:0 0 6px;font-weight:400;color:#f2ede2}
+  .guide h2 .guide-en{font-size:10px;letter-spacing:.16em;color:var(--text-3);opacity:.78;text-transform:uppercase;margin-left:10px}
+  .g-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(201,162,77,.16)}
+  .g-nav-btn{font-family:var(--serif);font-size:12px;letter-spacing:.12em;padding:5px 14px;border-radius:999px;cursor:pointer;
+    background:transparent;color:var(--text-2);border:1px solid rgba(201,162,77,.22);transition:.25s;display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.25}
+  .g-nav-btn em{font-style:normal;font-size:8.5px;letter-spacing:.06em;color:var(--text-3);opacity:.73;text-transform:uppercase}
+  .g-nav-btn:hover{color:var(--gold-soft);border-color:rgba(201,162,77,.45);background:rgba(201,162,77,.08)}
+  .g-nav-btn.on{color:#f4efe3;border-color:rgba(201,162,77,.55);background:rgba(201,162,77,.15)}
+  .g-nav-btn.on em{color:var(--gold);opacity:.9}
+  .g-sec{margin:26px 0 0}
+  .g-sec h3{font-size:12.5px;letter-spacing:.24em;color:var(--gold-soft);font-weight:400;margin:0 0 14px;
+    padding-bottom:8px;border-bottom:1px solid rgba(201,162,77,.14)}
+  .g-en{display:inline-block;font-size:9px;letter-spacing:.12em;color:var(--text-3);opacity:.73;text-transform:uppercase;margin-left:10px}
+  /* 读法内英文：中文一行、英文一行，小字低对比 */
+  .en-l{display:block;font-style:normal;font-size:10px;line-height:1.7;color:var(--text-3);opacity:.8;
+    letter-spacing:.01em;margin-top:1px}
+  .g-stage-c .en-l,.g-stage-d .en-l{opacity:.74;margin-top:2px}
+  .ge-key .en-l,.gnx-d .en-l{opacity:.74}
+  /* 大牌三阶 */
+  .g-stage{display:flex;flex-direction:column;gap:12px}
+  .g-stage-item{padding:14px 16px;border:1px solid rgba(201,162,77,.14);border-radius:3px;background:rgba(255,255,255,.015)}
+  .g-stage-h{font-size:13px;letter-spacing:.08em;color:var(--gold-soft)}
+  .g-stage-h span{color:var(--text-3);margin-left:8px;font-size:11px;letter-spacing:.1em}
+  .g-stage-h em{font-style:normal;font-size:9px;letter-spacing:.14em;color:var(--text-3);opacity:.68;text-transform:uppercase;margin-left:10px}
+  .g-stage-c{font-size:11.5px;line-height:1.9;color:#c9bda0;letter-spacing:.03em;margin:6px 0 2px}
+  .g-stage-d{font-size:11.5px;line-height:1.9;color:var(--text-3);letter-spacing:.02em;margin:0}
+  .g-h4{font-size:12px;letter-spacing:.2em;color:#ded3b8;font-weight:400;margin:24px 0 12px}
+  /* 大牌一阶：逐牌卡片 */
+  .g-journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gj-card{padding:11px 14px 12px;border:1px solid rgba(201,162,77,.14);border-radius:3px;background:rgba(255,255,255,.015)}
+  .gj-h{display:flex;align-items:baseline;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+  .gj-h .gj-n{flex:0 0 auto;font-size:10px;color:var(--text-3);letter-spacing:.06em}
+  .gj-h b{font-weight:400;font-size:12.5px;color:var(--gold-soft);letter-spacing:.05em}
+  .gj-h em{font-style:normal;font-size:9.5px;color:var(--text-3);opacity:.78;letter-spacing:.02em}
+  .gj-c{font-size:11px;line-height:1.85;color:#c3bcaf;letter-spacing:.02em;margin:0}
+  .gj-ce{font-size:9.5px;line-height:1.7;color:var(--text-3);opacity:.74;letter-spacing:.01em;margin:3px 0 0}
+  /* 大牌二阶：配对卡片 */
+  .g-pairs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gp-card{padding:11px 14px 12px;border:1px solid rgba(201,162,77,.14);border-radius:3px;background:rgba(255,255,255,.015)}
+  .gp-h{display:flex;align-items:baseline;gap:9px;margin-bottom:5px;flex-wrap:wrap}
+  .gp-k{display:flex;flex-direction:column;line-height:1.4}
+  .gp-k b{font-weight:400;font-size:12px;color:var(--gold-soft);letter-spacing:.04em}
+  .gp-k i{font-style:normal;font-size:9px;color:var(--text-3);opacity:.76;letter-spacing:.02em}
+  .gp-x{color:var(--text-3);opacity:.55;font-size:11px}
+  .gp-c{font-size:11px;line-height:1.85;color:#c3bcaf;letter-spacing:.02em;margin:0}
+  .gp-ce{font-size:9.5px;line-height:1.7;color:var(--text-3);opacity:.74;letter-spacing:.01em;margin:3px 0 0}
+  /* 阴阳 */
+  .g-yinyang{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  .gy-col{padding:14px 16px;border:1px solid rgba(201,162,77,.14);border-radius:3px;background:rgba(255,255,255,.015)}
+  .gy-h{font-size:13px;letter-spacing:.16em;color:var(--gold-soft);margin-bottom:8px}
+  .gy-col p{font-size:11.5px;line-height:1.9;color:#c3bcaf;margin:4px 0;letter-spacing:.02em}
+  .gy-col p b{color:#ded3b8;font-weight:400}
+  .gy-col p>em{font-style:normal;font-size:9.5px;color:var(--text-3);opacity:.78;margin-left:6px;letter-spacing:.02em}
+  .gy-sub{display:block;font-size:10.5px;color:var(--text-3);letter-spacing:.02em}
+  .gy-sub .en-l{font-size:9.5px;opacity:.7;margin-top:0}
+  /* 四要素 */
+  .g-elem{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ge-item{padding:14px 16px;border:1px solid rgba(201,162,77,.14);border-radius:3px;background:rgba(255,255,255,.015)}
+  .ge-h{font-size:13px;letter-spacing:.08em;color:var(--gold-soft);margin-bottom:6px}
+  .ge-h em{font-style:normal;font-size:9px;letter-spacing:.14em;color:var(--text-3);opacity:.68;text-transform:uppercase;margin-left:8px}
+  .ge-sign{font-size:10.5px;letter-spacing:.06em;color:var(--text-3);margin:0 0 6px}
+  .ge-sign .en-l{font-size:9.5px;opacity:.7;margin-top:0;letter-spacing:.04em}
+  .ge-key{font-size:11px;line-height:1.9;color:#c9bda0;letter-spacing:.03em;margin:0 0 4px}
+  .ge-trait{font-size:10.5px;line-height:1.8;color:var(--text-3);letter-spacing:.02em;margin:0}
+  /* 数字 × 花色 */
+  .g-numx{display:flex;flex-direction:column;gap:14px}
+  .gnx{padding:12px 16px;border:1px solid rgba(201,162,77,.14);border-radius:3px;background:rgba(255,255,255,.015)}
+  .gnx-h{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+  .gnx-n{font-size:16px;color:var(--gold-soft);letter-spacing:.04em}
+  .gnx-t{font-size:12.5px;color:#ded3b8;letter-spacing:.1em}
+  .gnx-n i,.gnx-t i{font-style:normal;font-size:9.5px;color:var(--text-3);opacity:.74;margin-left:7px;letter-spacing:.03em}
+  .gnx-d{font-size:11px;line-height:1.9;color:var(--text-3);letter-spacing:.02em;margin:0 0 6px}
+  .gnx-s{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+  .gnx-s li{font-size:11px;line-height:1.8;color:#c3bcaf;letter-spacing:.02em}
+  .gnx-s b{color:var(--gold-soft);font-weight:400;letter-spacing:.04em}
+  .gnx-s b i{font-style:normal;font-size:8.5px;color:var(--text-3);opacity:.68;margin-left:4px;letter-spacing:.04em}
+  .gnx-s .en-l{font-size:9.5px;opacity:.7;line-height:1.6;margin-top:0}
+  /* ---------- 读卦弹层（复用 .guide 结构） ---------- */
+  .g-lead{font-size:11.5px;line-height:1.9;color:var(--text-3);letter-spacing:.02em;margin:-2px 0 4px}
+  .g-lead .en-l{font-size:9.5px;opacity:.68;margin-top:3px}
+  .g-foot{font-size:10.5px;line-height:1.85;color:var(--text-3);letter-spacing:.02em;margin:16px 0 0;
+    padding-top:11px;border-top:1px dashed rgba(201,162,77,.16)}
+  .g-foot .en-l{font-size:9px;opacity:.66;margin-top:3px}
+  .g-terms{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .g-term{padding:10px 12px 11px;border:1px solid rgba(201,162,77,.14);border-radius:3px;background:rgba(255,255,255,.015)}
+  .g-term-h{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+  .g-term-h b{font-weight:400;font-size:15px;color:var(--gold-soft);letter-spacing:.08em}
+  .g-term-h em{font-style:normal;font-size:9px;color:var(--text-3);opacity:.76;letter-spacing:.04em;text-transform:uppercase}
+  .g-term p{font-size:10.5px;line-height:1.8;color:#c3bcaf;letter-spacing:.01em;margin:0}
+  .g-term .en-l{font-size:9px;opacity:.68;line-height:1.6;margin-top:2px}
+  .poslist{display:flex;flex-direction:column;margin-top:4px}
+  .posrow{display:grid;grid-template-columns:38px 1fr 92px;gap:12px;align-items:start;
+    padding:9px 0;border-bottom:1px solid rgba(201,162,77,.10)}
+  .posrow:last-child{border-bottom:none}
+  .posrow>b{font-weight:400;font-size:15px;color:var(--gold-soft);letter-spacing:.06em;line-height:1.5}
+  .posrow p{font-size:11.5px;line-height:1.8;color:#c3bcaf;letter-spacing:.02em;margin:0}
+  .posrow .pr-s{text-align:right;line-height:1.5}
+  .posrow .pr-s span{display:block;font-size:11.5px;color:#ded3b8;letter-spacing:.06em}
+  .posrow .pr-s em{font-style:normal;display:block;font-size:9px;color:var(--text-3);opacity:.68;margin-top:2px;letter-spacing:.03em}
+  .g-rel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .g-rel.one{grid-template-columns:1fr}
+  .grel{padding:12px 14px 13px;border:1px solid rgba(201,162,77,.14);border-radius:3px;background:rgba(255,255,255,.015)}
+  .grel-h{font-size:12.5px;color:var(--gold-soft);letter-spacing:.08em;margin-bottom:5px}
+  .grel-h em{font-style:normal;font-size:9px;color:var(--text-3);opacity:.73;margin-left:7px;letter-spacing:.05em;text-transform:uppercase}
+  .grel p{font-size:11px;line-height:1.85;color:#c3bcaf;letter-spacing:.02em;margin:0}
+  .grel .en-l{font-size:9.5px;opacity:.7;line-height:1.7;margin-top:3px}
+  .yaolist{display:flex;flex-direction:column;gap:8px;margin:0}
+  .yaoitem{display:flex;gap:12px;align-items:flex-start;padding:8px 12px;border-left:2px solid rgba(201,162,77,.25);
+    background:rgba(255,255,255,.018);border-radius:0 2px 2px 0}
+  .yaoname{flex:0 0 34px;font-size:11.5px;letter-spacing:.1em;color:var(--gold-soft);opacity:.85;padding-top:3px}
+  .yaobody{flex:1;min-width:0}
+  .yaotext,.yaoread{display:block}
+  .yaotext{font-size:13px;line-height:1.9;color:#cfc8ba;letter-spacing:.03em}
+  .yaoen{margin-top:5px;display:block;font-size:11px;line-height:1.8;color:var(--text-3);opacity:.92;letter-spacing:.01em}
+  .yaoread{margin-top:6px;font-size:12px;line-height:1.9;color:var(--text-3);letter-spacing:.01em}
+  .gloss{margin:10px 0 0;padding-left:12px;border-left:2px solid rgba(201,162,77,.22);
+    font-size:13px;line-height:2;color:#b8b1a4;letter-spacing:.02em}
+  .gl-lb{font-size:10px;letter-spacing:.2em;color:var(--gold-soft);opacity:.75;
+    margin-right:9px;vertical-align:1px}
+  .bigbars{display:flex;flex-direction:column;gap:5px;width:88px;margin:0 auto 22px}
+  .bigbars .ln{height:5px;background:rgba(201,162,77,.82);border-radius:1px}
+  .bigbars .ln.yin{background:linear-gradient(to right,rgba(201,162,77,.82) 0 44%,transparent 44% 56%,rgba(201,162,77,.82) 56% 100%)}
+  /* 详情弹窗的存图入口：与答案之书「存图」同一颗按钮样式，居中收在正文与翻页之间 */
+  .dtl-actions{display:flex;justify-content:center;margin-top:26px}
+  .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
+    margin-top:22px;padding-top:18px;border-top:1px solid rgba(201,162,77,.14)}
+  .nav button{font-family:var(--serif);font-size:12px;letter-spacing:.1em;color:var(--text-2);background:none;
+    border:1px solid rgba(201,162,77,.18);border-radius:2px;padding:8px 15px;cursor:pointer;transition:.22s}
+  .nav button:hover{color:var(--gold-soft);border-color:rgba(201,162,77,.45)}
+  .nav button:disabled{opacity:.28;cursor:default}
+  .nav button#prev{justify-self:start}
+  .nav button#next{justify-self:end}
+  .nav button i{font-style:normal;margin-left:7px;font-size:9px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--text-3);opacity:.7}
+  .nav-sign{font-size:10.5px;letter-spacing:.28em;color:var(--text-3);white-space:nowrap;opacity:.85}
+
+  footer{margin-top:64px;padding-top:24px;border-top:1px solid rgba(201,162,77,.14);text-align:center;
+    color:var(--text-3);font-size:11.5px;letter-spacing:.14em;line-height:2.2}
+  footer em{font-style:normal;color:var(--gold-soft);letter-spacing:.2em}
+  footer .ft-en{display:block;font-size:9.5px;letter-spacing:.1em;color:var(--text-3);opacity:.78;text-transform:uppercase}
+  .hidden{display:none!important}
+  /* 键盘焦点：鼠标不显，Tab 到时给一圈金线；可编辑框另有边框变化 */
+  :focus-visible{outline:2px solid rgba(201,162,77,.55);outline-offset:3px}
+
+  @media(max-width:1024px){
+    .olist{grid-template-columns:repeat(2,1fr);gap:7px}
+    .olist.oplist{gap:8px}
+  }
+
+  @media(max-width:640px){
+    header{padding:44px 0 24px}
+    .howto{margin-top:52px;padding-top:28px}
+    .olist{grid-template-columns:1fr;gap:6px}
+    .olist.oplist{gap:7px}
+    .pcard{padding:10px 11px 11px;font-size:11.5px}
+    #view-answers .bar-in{gap:8px}
+    .chip[data-a]{padding:9px 8px;gap:4px;max-width:none;font-size:11.5px;letter-spacing:.06em}
+    .chip[data-a] em{font-size:8px;letter-spacing:.02em}
+    .intro-link{font-size:10px;padding:4px 14px;margin-top:12px}
+    .in-table{font-size:11.5px}
+    .in-table th,.in-table td{padding-right:8px}
+    .in-table td:first-child{white-space:normal}
+    .in-p,.in-list li{font-size:12px;line-height:1.9}
+    .a-pairline{font-size:14px;line-height:1.95}
+    .hdist{text-align:left}
+    .tab{font-size:12px;letter-spacing:.1em;padding:13px 4px}
+    .grid{grid-template-columns:repeat(3,1fr);gap:9px}
+    .card{padding:10px 6px 12px}
+    .thumb{width:64px;margin-bottom:8px}
+    .cname{font-size:12.5px;letter-spacing:.02em;margin-bottom:0}
+    .ckey{display:none}
+    .glyph{font-size:16px;margin-bottom:8px}
+    .num{font-size:9px;margin-bottom:8px}
+    .grid-hex{grid-template-columns:repeat(3,1fr);gap:8px}
+    .hex{padding:13px 6px 11px;gap:7px}
+    .hex .bars{width:38px}
+    .hex .hn{font-size:13px}
+    .hex .hs{font-size:9px}
+    .search{margin-left:0;width:100%}
+    .search-box{width:100%}
+    .search-field,.search-field:focus{width:100%}
+    .sheet{padding:36px 22px 28px;max-height:92vh}
+    .guide{height:92vh;max-height:calc(100vh - 32px)}
+    .s-name{font-size:21px}
+    .s-head{grid-template-columns:1fr;gap:0}
+    .s-head .s-card{width:144px;margin:0 auto 18px}
+    .sym .st{flex:0 0 80px}
+    .poem{font-size:13.5px;line-height:2.4}
+    .answer .txt{font-size:17px}
+    .g-journey,.g-pairs{grid-template-columns:1fr}
+    .g-terms{grid-template-columns:1fr 1fr}
+    .g-rel{grid-template-columns:1fr}
+    .posrow{grid-template-columns:30px 1fr 78px;gap:9px}
+    .g-yinyang{grid-template-columns:1fr}
+    .g-elem{grid-template-columns:1fr}
+    .gnx-s{grid-template-columns:1fr}
+  }
+  /* 打印：只在「详情弹窗 → 打印」时接管（body.printing）。
+     页面上其余部分全部隐藏，只留当前这一张 sheet；把 max-height / overflow 放开，
+     长内容自然分页。深色底与金线照旧 —— 强制打印背景色，否则浅字落在白纸上会消失。 */
+  @media print{
+    @page{size:A4;margin:0}
+    body.printing{background:#0d0b13!important;overflow:visible!important}
+    body.printing *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+    body.printing .stars,body.printing .wrap,body.printing .toast,body.printing .mask{display:none!important}
+    body.printing #mask{display:block!important;position:static!important;inset:auto!important;
+      background:none!important;backdrop-filter:none!important;padding:0!important;opacity:1!important}
+    body.printing #sheet{max-width:none!important;max-height:none!important;overflow:visible!important;
+      background:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;
+      transform:none!important;padding:16mm 15mm!important;
+      /* 收 10%：一张牌的详情原本溢出 A4 三行，甩出一条只剩三字的尾页；
+         缩到 0.9 正好落进一页，卦页也因此少一页。字号约合 8pt，纸面仍清楚。 */
+      zoom:.9}
+    body.printing #close,body.printing .nav,body.printing .dtl-actions{display:none!important}
+    /* 一条爻、一段正逆位不在页底被劈成两半 */
+    body.printing .yaoitem,body.printing .pos,body.printing .s-head,
+    body.printing .block-h,body.printing .poem{break-inside:avoid}
+    /* 牌图原样填满 .s-card（屏幕即如此）：曾把 img 缩到 110px 而容器仍 176px，
+       容器又自带黑底与金框，于是边框里多出一条黑边。容器跟着缩，别动 img。 */
+    body.printing .s-card{box-shadow:none!important}
+  }
+  /* 无障碍：尊重系统「减弱动态效果」——关闭过渡与动画，但保留可见性切换 */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      transition-duration:.01ms!important;
+      animation-duration:.01ms!important;
+      animation-iteration-count:1!important;
+      scroll-behavior:auto!important;
+    }
+  }
+</style>
+</head>
+<body>
+<noscript>
+  <div style="max-width:660px;margin:48px auto;padding:0 24px;font-family:'Songti SC','SimSun',serif;color:#d8d0c0;line-height:1.8">
+    本站需要启用 JavaScript 才能显示塔罗、六十四卦与答案之书的交互内容。<br>
+    请在浏览器设置中开启 JavaScript 后刷新。<br>
+    <span style="opacity:.7">This site needs JavaScript to render its tarot, I Ching and oracle panels. Please enable JavaScript and reload.</span>
+  </div>
+</noscript>
+<div class="stars"></div>
+<div class="wrap">
+  <header>
+    <span class="moon" aria-hidden="true">☾ ✦ ☽</span>
+    <h1>遗 响<span class="h-en">LINGERING ECHO</span></h1>
+    <button class="intro-link" id="openIntro">说 明<em>ABOUT</em></button>
+    <nav class="tabs" role="tablist" aria-label="内容视图">
+      <button class="tab on" data-view="tarot" role="tab" aria-selected="true" aria-controls="view-tarot" id="tab-tarot">伟特塔罗<em>Rider-Waite · 78</em></button>
+      <button class="tab" data-view="yijing" role="tab" aria-selected="false" aria-controls="view-yijing" id="tab-yijing">六十四卦<em>I Ching · 64</em></button>
+      <button class="tab" data-view="answers" role="tab" aria-selected="false" aria-controls="view-answers" id="tab-answers">答案之书<em>Oracle</em></button>
+    </nav>
+  </header>
+
+  <!-- ========== 塔罗 ========== -->
+  <main>
+    <section id="view-tarot">
+      <div class="bar">
+        <div class="bar-in">
+          <button class="chip on" data-f="all">全部<em>All</em></button>
+          <button class="chip" data-f="major">大阿卡纳<em>Maj.</em></button>
+          <button class="chip" data-f="wands">权杖<em>Wds.</em></button>
+          <button class="chip" data-f="cups">圣杯<em>Cps.</em></button>
+          <button class="chip" data-f="swords">宝剑<em>Swds.</em></button>
+          <button class="chip" data-f="pentacles">星币<em>Pent.</em></button>
+          <button class="read-btn" id="openGuide">读 牌<em>How to Read</em></button>
+          <div class="search"><div class="search-box"><div id="q" class="search-field" contenteditable="true" role="textbox" aria-label="搜牌名或关键词" aria-multiline="false" data-ph="搜牌名 / 关键词" data-en="Card · Keyword"></div></div></div>
+        </div>
+      </div>
+      <div id="main"></div>
+    </section>
+
+    <!-- ========== 六十四卦 ========== -->
+    <section id="view-yijing" class="hidden">
+      <div class="bar">
+        <div class="bar-in">
+          <button class="chip on" data-g="all">全部<em>All</em></button>
+          <button class="chip" data-g="上乾">上乾<em>Qian</em></button>
+          <button class="chip" data-g="上坤">上坤<em>Kun</em></button>
+          <button class="chip" data-g="上坎">上坎<em>Kan</em></button>
+          <button class="chip" data-g="上离">上离<em>Li</em></button>
+          <button class="chip" data-g="上震">上震<em>Zhen</em></button>
+          <button class="chip" data-g="上艮">上艮<em>Gen</em></button>
+          <button class="chip" data-g="上巽">上巽<em>Xun</em></button>
+          <button class="chip" data-g="上兑">上兑<em>Dui</em></button>
+          <button class="read-btn" id="openHexGuide">读 卦<em>How to Read</em></button>
+          <div class="search"><div class="search-box"><div id="qy" class="search-field" contenteditable="true" role="textbox" aria-label="搜卦名或关键词" aria-multiline="false" data-ph="搜卦名 / 关键词" data-en="Hexagram · Keyword"></div></div></div>
+        </div>
+      </div>
+      <div id="mainY"></div>
+    </section>
+
+    <!-- ========== 答案之书 ========== -->
+    <section id="view-answers" class="hidden">
+      <div class="bar">
+        <div class="bar-in">
+          <button class="chip on" data-a="tarot">塔罗答案之书<em>Tarot · 156</em></button>
+          <button class="chip" data-a="yijing">易经答案之书<em>I Ching · 448</em></button>
+          <button class="chip" data-a="pair">合参答案之书<em>Cross-ref. · 39</em></button>
+        </div>
+      </div>
+      <div class="ask">
+        <h2 id="askTitle">塔罗答案之书<span class="a-en">Tarot Oracle</span></h2>
+        <p class="lead" id="askLead">七十八张，正位与逆位。心里想一件事，抽一张。<span class="lead-en">78 cards, upright &amp; reversed. Hold one question, draw one.</span></p>
+        <div id="question" class="ask-input" contenteditable="true" role="textbox" aria-label="所问" aria-multiline="false" data-ph="所问" data-en="Question"></div>
+        <button class="draw" id="drawBtn">翻 开<em>Draw</em></button>
+        <div class="askQ" id="askQ"></div>
+        <div class="answer" id="answer" aria-live="polite" aria-atomic="true"><div class="txt" id="ansTxt"></div></div>
+        <div class="ansMeta" id="ansMeta"></div>
+        <div class="ansLinks" id="ansLinks"></div>
+      </div>
+
+      <div class="howto" id="howto-tarot">
+        <div class="howto-h">塔 罗 · 运 行 逻 辑<span class="howto-en">How It Works</span></div>
+        <div class="hc">
+          <h3>塔罗<em>等概率 · 156</em><span class="hc-en">Equal probability · 156</span></h3>
+          <ol>
+            <li>七十八张牌，各分正位、逆位，共 <b>156</b> 条答句。<span class="hc-en">78 cards, each split into upright and reversed, 156 lines in all.</span></li>
+            <li>先以 <b>1/78</b> 取牌，再以各五成取正逆，故每条结果均为 <b>1/156</b>，等概率。<span class="hc-en">A card is taken at 1/78, then upright or reversed at even odds: every line is 1/156, equally likely.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="olistwrap" id="olist-tarot"></div>
+
+      <div class="howto hidden" id="howto-yijing">
+        <div class="howto-h">易 经 · 运 行 逻 辑<span class="howto-en">How It Works</span></div>
+        <div class="hc">
+          <h3>易经<em>蓍草加权 · 64 卦</em><span class="hc-en">Yarrow-stalk weighting · 64</span></h3>
+          <ol>
+            <li>三变成爻，六爻成卦。<span class="hc-en">Three changes make a line; six lines fix the hexagram.</span></li>
+            <li>老阳九 <b>3/16</b>（变）、少阳七 <b>5/16</b>、少阴八 <b>7/16</b>、老阴六 <b>1/16</b>（变）。<span class="hc-en">Old yang 9: 3/16 (changing); young yang 7: 5/16; young yin 8: 7/16; old yin 6: 1/16 (changing).</span></li>
+            <li>阴阳各占一半，故本卦仍为 <b>1/64</b> 等概率；所变者是爻，而非卦。<span class="hc-en">Yin and yang are balanced, so the base hexagram stays 1/64; what changes is the line, not the hexagram.</span></li>
+            <li>断法依朱熹《易学启蒙》：零变看本卦卦辞，一变看本爻，二变以上爻为主，三变看本卦与之卦的卦辞，四变取之卦下位不变爻，五变取之卦唯一不变爻，六变乾坤用九用六、余卦看之卦卦辞。<span class="hc-en">Judgement follows Zhu Xi's Yixue Qimeng: no changing line, read the Judgement; one, read that line; two, the upper line governs; three, read the Judgement and that of the resulting hexagram; four, take the unchanging lower line of the resulting hexagram; five, its single unchanging line; six, Qian reads Use Nine and Kun Use Six, the rest read the resulting Judgement.</span></li>
+            <li>可断者共 <b>448</b> 条：<b>384</b> 爻辞 + <b>64</b> 卦辞，皆收于下方全量；乾坤六爻皆变时，另取用九、用六。<span class="hc-en">448 lines in all: 384 line texts and 64 judgements, all listed below. When all six lines of Qian or Kun change, Use Nine or Use Six is read instead.</span></li>
+          </ol>
+        </div>
+        <div class="hdist">变爻个数<span class="hdist-en">Changing lines</span> <span>零爻 17.8%　一爻 35.6%　二爻 29.7%　三爻 13.2%　四爻 3.3%　五爻 0.4%　六爻 0.02%</span><span class="hdist-pct">None 17.8%　One 35.6%　Two 29.7%　Three 13.2%　Four 3.3%　Five 0.4%　Six 0.02%</span></div>
+      </div>
+
+      <div class="olistwrap hidden" id="olist-yijing"></div>
+
+      <div class="howto hidden" id="howto-pair">
+        <div class="howto-h">合 参 · 运 行 逻 辑<span class="howto-en">How It Works</span></div>
+        <div class="hc">
+          <h3>合参<em>等概率 · 39 组</em><span class="hc-en">Equal probability · 39</span></h3>
+          <p class="hc-lead">合而参之，得一断。<span>Take the two together, weigh them, and one judgement follows.</span></p>
+          <ol>
+            <li>三十九组，每组一条塔罗、一条易经，另加一句<b>「断」</b>作结。<span class="hc-en">39 pairs: one tarot line, one I Ching line, closed by a verdict.</span></li>
+            <li>抽中哪一组只看随机数，每组机会相同。<span class="hc-en">Which pair comes up depends on the random number alone; every pair has the same chance.</span></li>
+            <li>每组两条，处置同类，为守、退、进、减、候；阶段相同，为未发、将发、已发、已过。三十九组皆依此配成。<span class="hc-en">In every pair the two lines share one kind of move — hold, withdraw, advance, reduce, wait — and one stage: not yet, at the brink, under way, already past. All 39 are formed on these two points.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="olistwrap hidden" id="olist-pair"></div>
+    </section>
+  </main>
+
+  <footer>
+    牌义与卦解均为个人解读与记录，不作预测之用。<br>
+    <span class="ft-en">Personal readings and notes · Not for divination</span><br>
+    <em>月 山 · 遗 响</em>
+  </footer>
+</div>
+
+<div class="mask" id="mask" role="dialog" aria-modal="true" aria-label="牌面详情">
+  <div class="sheet" id="sheet">
+    <button class="close" id="close" aria-label="关闭">×</button>
+    <div id="sheetBody"></div>
+    <div class="dtl-actions">
+      <button class="ans-link" id="dtlPrint">打 印<span>Print · PDF</span></button>
+    </div>
+    <div class="nav">
+      <button id="prev">← 上一张<i>Prev</i></button>
+      <span class="nav-sign">月 山 · 遗 响</span>
+      <button id="next">下一张 →<i>Next</i></button>
+    </div>
+  </div>
+</div>
+
+<!-- 读法弹层 -->
+<div class="mask" id="guideMask" role="dialog" aria-modal="true" aria-label="读牌指南">
+  <div class="sheet guide" id="guideSheet">
+    <button class="close" id="guideClose" aria-label="关闭">×</button>
+    <div id="guideBody"></div>
+  </div>
+</div>
+
+<!-- 读卦弹层 -->
+<div class="mask" id="hexMask" role="dialog" aria-modal="true" aria-label="读卦指南">
+  <div class="sheet guide" id="hexSheet">
+    <button class="close" id="hexClose" aria-label="关闭">×</button>
+    <div id="hexBody"></div>
+  </div>
+</div>
+
+<!-- 说明弹层 -->
+<div class="mask" id="introMask" role="dialog" aria-modal="true" aria-label="关于本站">
+  <div class="sheet" id="introSheet">
+    <button class="close" id="introClose" aria-label="关闭">×</button>
+    <div class="s-num">说 明 · ABOUT</div>
+
+    <div class="in-h">这 是 什 么<em>What This Is</em></div>
+    <p class="in-p"><b>塔罗</b>　七十八张，伟特体系。每张按「画面 · 象征 · 正位／逆位」三层记录，正逆各成一段。<span class="in-en">Tarot: 78 cards of the Rider-Waite deck, recorded in three layers — imagery, symbol, upright and reversed.</span></p>
+    <p class="in-p"><b>易经</b>　六十四卦，每卦六爻。卦辞、爻辞、今译并列，爻名按「初、二、三、四、五、上」标位。<span class="in-en">I Ching: 64 hexagrams, six lines each, with the Judgement, the line texts and a modern gloss set side by side.</span></p>
+    <p class="in-p"><b>合参</b>　三十九组，一条塔罗配一条易经。处置与阶段都相同才成组；成组之后给一句「断」，另附一句「为何算同一件事」。<span class="in-en">Cross-reference: 39 pairs, one tarot line joined to one I Ching line, admitted only when both disposition and stage agree. Each pair then carries a verdict, and a note saying why.</span></p>
+
+    <div class="in-h">用 法<em>How to Use</em></div>
+    <p class="in-p">全站两路用法：一路当手册读，一路当签来抽。两路互不依赖，不分先后，各随所需。<span class="in-en">The site works two ways: one as a handbook to read, one as an oracle to draw. Neither depends on the other, neither comes first; each serves its own use.</span></p>
+    <ol class="in-list">
+      <li>一路当<b>手册</b>读：「读牌」讲大牌三阶、愚人之旅、牌组、数字与宫廷；「读卦」讲占辞、爻位、位的关系、卦与变。<span class="in-en">As a handbook: the tarot panel covers the stages of the major arcana, the journey, the suits, numbers and court cards; the I Ching panel covers judgement terms, line positions, their relations, and change.</span></li>
+      <li>一路当<b>日签</b>抽：「答案之书」分三本，各出一签；所出的一签可点开看全文。<span class="in-en">As a daily draw: the Oracle holds three books, each yielding one draw; the drawn entry opens in full.</span></li>
+    </ol>
+
+    <div class="in-h">答 案 之 书<em>Oracles</em></div>
+    <p class="in-p">三本各管一层，不互作解释：塔罗给一句自撰的判断，易经给一句原典的引文，合参把两条并置，再压一句断。<span class="in-en">Each book keeps to its own layer: the tarot gives a line of its own making, the I Ching quotes the classic, and the cross-reference sets the two side by side and presses a verdict on them.</span></p>
+    <table class="in-table">
+      <thead><tr><th>书<span class="in-en">Book</span></th><th>条数<span class="in-en">Count</span></th><th>内容 · 取法<span class="in-en">What · How</span></th></tr></thead>
+      <tbody>
+        <tr><td>塔罗答案之书<span class="in-en">Tarot</span></td><td>156</td>
+          <td>七十八张，正逆各半，每条 <b>1/156</b>，等概率。<br>答句另写，与牌义页的长段解读分开。<span class="in-en">78 cards × upright／reversed, 1/156 each. The line stands apart from the long readings on the card pages.</span></td></tr>
+        <tr><td>易经答案之书<span class="in-en">I Ching</span></td><td>448</td>
+          <td>384 爻辞 + 64 卦辞，皆原典引文，附今译；本卦 <b>1/64</b>。<br>断法依朱熹《易学启蒙》，与「读卦」一致。<span class="in-en">384 line texts plus 64 judgements, quoted from the classic with a gloss; base hexagram 1/64. Judged by Zhu Xi's rules, as in the reading guide.</span></td></tr>
+        <tr><td>合参答案之书<span class="in-en">Cross-ref.</span></td><td>39</td>
+          <td>一条塔罗配一条易经，塔罗取其答句，易经取<b>卦辞或爻辞原文</b>，皆属现成，每组 <b>1/39</b>，并置之后另加一句<b>「断」</b>。<span class="in-en">One tarot line with one I Ching line: the tarot's own answer and the I Ching's judgement or line text verbatim, both taken as they stand, each pair drawn at 1/39, with a verdict added after the two.</span></td></tr>
+      </tbody>
+    </table>
+    <p class="in-p" style="margin-top:14px">「断」是本站自补的一句归结；那两条判据与它一样，都是本站自定的。<span class="in-en">The verdict is the site's own addition, and so are the two criteria behind it.</span></p>
+    <p class="in-p">三本都在浏览器本地运行，用 Math.random()，不联网、不留记录。所问只作记录，不参与抽取：结果由随机数定，与所问内容无关。<span class="in-en">All three books run in the browser with Math.random(), offline, nothing saved. The question is recorded only and never used in the draw: the result is settled by the random number alone, whatever was asked.</span></p>
+
+    <div class="in-h">体 例<em>House Style</em></div>
+    <p class="in-p">中文为主，英文小字在下。英文只覆盖正文与关键术语，今译未逐句翻译。<span class="in-en">Chinese leads, English follows in small type; the English covers the main text and key terms, not every gloss.</span></p>
+    <p class="in-p" style="color:var(--text-3)">牌义与卦解均为个人解读与记录，不作预测之用。<span class="in-en">Personal readings and notes · Not for divination.</span></p>
+  </div>
+</div>
+
+<!-- 分享图弹层 -->
+<div class="mask" id="shareMask" role="dialog" aria-modal="true" aria-label="分享图">
+  <div class="share-sheet">
+    <button class="close" id="shareClose" aria-label="关闭">×</button>
+    <img id="shareImg" alt="分享图">
+    <p class="share-tip">长按可保存，或于下方下载<span>Long-press to save, or use the download link below</span></p>
+    <a class="ans-link share-dl" id="shareDl" download="月山-答案.png">下 载<span>Download</span></a>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="data-yijing.js"></script>
+<script src="data-oracle.js"></script>
+<script src="notes.js"></script>
+<script>
+(function(){
+  const el = id => document.getElementById(id);
+  /* 运行时错误上抛到控制台（便于定位）；此处不吞错 */
+  window.addEventListener('error', e => { console.error('[runtime]', e.message, e.filename, e.lineno); });
+
+  /* ============ 焦点管理（无障碍）：弹层打开时记忆焦点、圈住 Tab、关闭时还原 ============ */
+  let focusReturnEl = null;
+  const trappedMasks = new WeakSet();
+  const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"]),[contenteditable="true"]';
+  function focusTrap(maskId){
+    const mask = el(maskId);
+    if(!mask || trappedMasks.has(mask)) return;
+    trappedMasks.add(mask);
+    const focusables = () => Array.from(mask.querySelectorAll(FOCUSABLE))
+      .filter(n => n.offsetWidth > 0 || n.offsetHeight > 0 || n.getClientRects().length);
+    mask.addEventListener('keydown', e => {
+      if(e.key !== 'Tab') return;
+      const list = focusables();
+      if(!list.length) return;
+      const first = list[0], last = list[list.length - 1];
+      if(e.shiftKey && document.activeElement === first){
+        e.preventDefault(); last.focus();
+      } else if(!e.shiftKey && document.activeElement === last){
+        e.preventDefault(); first.focus();
+      }
+    });
+  }
+  function focusIn(maskId, targetId){
+    focusReturnEl = document.activeElement;
+    focusTrap(maskId);
+    const t = targetId ? el(targetId) : (el(maskId).querySelector(FOCUSABLE));
+    if(t) t.focus();
+  }
+  function focusOut(){
+    if(focusReturnEl && typeof focusReturnEl.focus === 'function') focusReturnEl.focus();
+    focusReturnEl = null;
+  }
+
+  /* ============ 通用弹层 ============ */
+  let curList = [], curIdx = -1, paintFn = null;
+  function openModal(list, idx, painter){
+    curList = list; curIdx = idx; paintFn = painter;
+    painter(list[idx]);
+    el('mask').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    focusIn('mask', 'close');
+  }
+  function repaint(){
+    if(!paintFn || curIdx < 0) return;
+    paintFn(curList[curIdx]);
+    el('sheet').scrollTop = 0;
+    el('prev').disabled = curIdx <= 0;
+    el('next').disabled = curIdx >= curList.length - 1;
+  }
+  function close(){ el('mask').classList.remove('show'); document.body.style.overflow=''; focusOut(); }
+  el('close').addEventListener('click', close);
+  el('mask').addEventListener('click', e => { if(e.target === el('mask')) close(); });
+  el('prev').addEventListener('click', () => { if(curIdx > 0){ curIdx--; repaint(); } });
+  el('next').addEventListener('click', () => { if(curIdx < curList.length-1){ curIdx++; repaint(); } });
+  document.addEventListener('keydown', e => {
+    if(!el('mask').classList.contains('show')) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowLeft' && curIdx > 0){ curIdx--; repaint(); }
+    if(e.key === 'ArrowRight' && curIdx < curList.length-1){ curIdx++; repaint(); }
+  });
+
+  /* ============ 读法弹层 ============ */
+  const GUIDE = {
+    /* 大牌三阶：显意识(身) / 潜意识(心) / 超意识(灵) */
+    stages: [
+      { name:'显意识 · 身', en:'Conscious', range:'1 – 7',
+        cards:'魔术师 · 女祭司 · 皇后 · 皇帝 · 教皇 · 恋人 · 战车',
+        cardsEn:'The Magician · The High Priestess · The Empress · The Emperor · The Hierophant · The Lovers · The Chariot',
+        desc:'象征世俗的一面，与日常生活和社会相关。涵盖个人的男性面与女性面、父母、师长、恋人、同辈竞争。',
+        descEn:'Symbolises the worldly side, bound to daily life and to society. Covers the masculine and the feminine within a person, parents, teachers, lovers, and rivalry among peers.' },
+      { name:'潜意识 · 心', en:'Subconscious', range:'8 – 14',
+        cards:'力量 · 隐士 · 命运之轮 · 正义 · 倒吊人 · 死神 · 节制',
+        cardsEn:'Strength · The Hermit · Wheel of Fortune · Justice · The Hanged Man · Death · Temperance',
+        desc:'象征内心的思考与转变。外在的力量转向内在，探求智慧，思考公平，归于中庸。',
+        descEn:'Symbolises inner reflection and transformation. Outward force turns inward: wisdom is sought, fairness weighed, and the middle way restored.' },
+      { name:'超意识 · 灵', en:'Superconscious', range:'15 – 21',
+        cards:'恶魔 · 高塔 · 星星 · 月亮 · 太阳 · 审判 · 世界',
+        cardsEn:'The Devil · The Tower · The Star · The Moon · The Sun · Judgement · The World',
+        desc:'象征悟性的提升。看破物质幻象，获得启示，与潜意识相通，归于身、心、灵的整合。',
+        descEn:'Symbolises the raising of insight. Material illusion is seen through, revelation is received, contact with the unconscious is made, and body, mind and spirit are integrated.' }
+    ],
+    /* 逐牌课题：愚人之旅逐牌一读 [编号, 中文名, 英文名, 中文义, 英文义] */
+    journey: [
+      ['0','愚人','The Fool','象征旅程的起点，代表尚未定型的出发。','Symbolises the starting point of the journey; stands for a departure not yet given form.'],
+      ['1','魔术师','The Magician','象征理解外在世界的阶段，代表行动与创造的开端。','Symbolises the stage of understanding the outer world; stands for the beginning of action and creation.'],
+      ['2','女祭司','The High Priestess','象征理解内在灵魂的阶段，代表直觉与潜意识的觉醒。','Symbolises the stage of understanding the inner soul; stands for the awakening of intuition and the unconscious.'],
+      ['3','皇后','The Empress','象征母性的滋养，代表温暖与呵护。','Symbolises maternal nurture; stands for warmth and care.'],
+      ['4','皇帝','The Emperor','象征父性的规则，代表理性与领导。','Symbolises paternal order; stands for reason and leadership.'],
+      ['5','教皇','The Hierophant','象征道德与教育，代表传统与信仰的传承。','Symbolises morality and education; stands for the transmission of tradition and faith.'],
+      ['6','恋人','The Lovers','象征爱情与结合，代表关系的抉择。','Symbolises love and union; stands for a choice made within relationship.'],
+      ['7','战车','The Chariot','象征离乡与竞争，代表意志的出征。','Symbolises departure and contest; stands for the will setting out.'],
+      ['8','力量','Strength','象征以柔克刚，代表对内在恐惧的克服。','Symbolises softness overcoming hardness; stands for the conquest of inner fear.'],
+      ['9','隐士','The Hermit','象征孤独的求索，代表对智慧的追寻。','Symbolises solitary search; stands for the pursuit of wisdom.'],
+      ['10','命运之轮','Wheel of Fortune','象征命运的起落，代表无常的流转。','Symbolises the rise and fall of fate; stands for the turning of impermanence.'],
+      ['11','正义','Justice','象征理性的抉择，代表对公正的判断。','Symbolises reasoned choice; stands for judgement in fairness.'],
+      ['12','倒吊人','The Hanged Man','象征牺牲与悬置，代表以退为进。','Symbolises sacrifice and suspension; stands for advance through retreat.'],
+      ['13','死神','Death','象征终结与放手，代表旧我的消逝。','Symbolises ending and release; stands for the passing of the old self.'],
+      ['14','节制','Temperance','象征调适与平衡，代表适度的整合。','Symbolises adjustment and balance; stands for integration in due measure.'],
+      ['15','恶魔','The Devil','象征欲望的束缚，代表对物质的执念。','Symbolises bondage to desire; stands for attachment to the material.'],
+      ['16','高塔','The Tower','象征突来的剧变，代表旧结构的崩塌。','Symbolises sudden upheaval; stands for the collapse of an old structure.'],
+      ['17','星星','The Star','象征希望与疗愈，代表信心的重建。','Symbolises hope and healing; stands for the rebuilding of confidence.'],
+      ['18','月亮','The Moon','象征幻象与恐惧，代表潜意识的迷雾。','Symbolises illusion and fear; stands for the fog of the unconscious.'],
+      ['19','太阳','The Sun','象征圆满与光明，代表全面的成功。','Symbolises fullness and light; stands for success in every respect.'],
+      ['20','审判','Judgement','象征召唤与因果，代表内心的觉醒。','Symbolises calling and consequence; stands for inner awakening.'],
+      ['21','世界','The World','象征旅程的完成，代表最终的圆满。','Symbolises the completion of the journey; stands for final wholeness.']
+    ],
+    /* 成对对照：相隔十位的两张相对 [牌A中文, 牌A英文, 牌B中文, 牌B英文, 中文义, 英文义] */
+    pairs: [
+      ['1 魔术师','The Magician','11 正义','Justice','力量的完全开展与理性使用','The full unfolding of power, and its reasoned use'],
+      ['2 女祭司','The High Priestess','12 倒吊人','The Hanged Man','静默无为的真谛','The truth of silence and non-action'],
+      ['3 皇后','The Empress','13 死神','Death','生命的开展与结束','The unfolding of life, and its ending'],
+      ['4 皇帝','The Emperor','14 节制','Temperance','威严统治与和平妥协的对比','Majestic rule set against peaceful compromise'],
+      ['5 教皇','The Hierophant','15 恶魔','The Devil','灵性提升与物欲沉沦','Spiritual ascent against descent into appetite'],
+      ['6 恋人','The Lovers','16 高塔','The Tower','上天的祝福与惩罚','Blessing and punishment from above'],
+      ['7 战车','The Chariot','17 星星','The Star','外在胜利与内在宁静的对照','Outer victory set against inner calm'],
+      ['8 力量','Strength','18 月亮','The Moon','克服内心的负面情绪','The overcoming of negative inner emotion'],
+      ['9 隐士','The Hermit','19 太阳','The Sun','灵性的追寻与胜利','The search of the spirit, and its triumph'],
+      ['10 命运之轮','Wheel of Fortune','20 审判','Judgement','人与宿命的关联','The link between the individual and fate']
+    ],
+    /* 小牌阴阳 */
+    yinyang: {
+      yang: { label:'阳', en:'Yang', items:[
+        { s:'权杖', se:'Wands', l:'外在活动', le:'Outer activity', y:'阳中之阳', ye:'Yang within Yang', k:'像太阳一般', ke:'Like the sun' },
+        { s:'宝剑', se:'Swords', l:'心智活动', le:'Activity of mind', y:'阳中之阴', ye:'Yin within Yang', k:'热、扩展、外向、主动', ke:'Hot, expansive, outgoing, active' }
+      ]},
+      yin: { label:'阴', en:'Yin', items:[
+        { s:'圣杯', se:'Cups', l:'心灵层面', le:'The emotional plane', y:'阴中之阴', ye:'Yin within Yin', k:'像月亮一般', ke:'Like the moon' },
+        { s:'星币', se:'Pentacles', l:'物质层面', le:'The material plane', y:'阴中之阳', ye:'Yang within Yin', k:'冷、收缩、内向、被动', ke:'Cold, contracting, inward, passive' }
+      ]}
+    },
+    /* 四要素 */
+    elements: [
+      { suit:'权杖', suitEn:'Wands', ele:'火', en:'Fire', sign:'白羊 · 狮子 · 射手', signEn:'Aries · Leo · Sagittarius',
+        key:'主动 · 活力 · 热情 · 渴望 · 创造 · 冒险', keyEn:'Will · Vitality · Passion · Desire · Creation · Adventure',
+        trait:'依直觉与本能行事，行动大胆，冲动，自我为中心，三分钟热度',
+        traitEn:'Acts on intuition and instinct; bold in action, impulsive, self-centred, quick to take up and quick to drop.' },
+      { suit:'圣杯', suitEn:'Cups', ele:'水', en:'Water', sign:'双鱼 · 巨蟹 · 天蝎', signEn:'Pisces · Cancer · Scorpio',
+        key:'爱 · 情感 · 敏感 · 体贴 · 同理心 · 关系 · 梦境', keyEn:'Love · Emotion · Sensitivity · Consideration · Empathy · Relationship · Dream',
+        trait:'依直觉与情感行事，关怀他人，重视关系与感觉，多愁善感',
+        traitEn:'Acts on intuition and feeling; caring toward others, attentive to relationship and mood, inclined to sentiment.' },
+      { suit:'宝剑', suitEn:'Swords', ele:'风', en:'Air', sign:'水瓶 · 双子 · 天秤', signEn:'Aquarius · Gemini · Libra',
+        key:'问题 · 思考 · 心智 · 判断 · 治理 · 智慧', keyEn:'Problem · Thought · Mind · Judgement · Governance · Wisdom',
+        trait:'理智过人，判断力强，组织力强，遇事冷静，略显冷漠',
+        traitEn:'Exceptionally rational; strong in judgement and organisation, calm in affairs, somewhat cool in manner.' },
+      { suit:'星币', suitEn:'Pentacles', ele:'土', en:'Earth', sign:'金牛 · 处女 · 摩羯', signEn:'Taurus · Virgo · Capricorn',
+        key:'金钱 · 自然 · 稳定 · 安全 · 健康 · 工作 · 享乐', keyEn:'Money · Nature · Stability · Security · Health · Work · Enjoyment',
+        trait:'重视物质生活，勤奋工作，不投机取巧，懂得享乐，易执着',
+        traitEn:'Values material life; works diligently, takes no shortcuts, knows how to enjoy, easily becomes attached.' }
+    ],
+    /* 数字 1–10 × 四花色 */
+    numbers: [
+      { n:'一', ne:'One', t:'开端', te:'Beginnings',
+        d:'提供机会，如种子一般，需分辨好坏与能否把握。',
+        de:'Offers opportunity, like a seed; the good must be told from the bad, and the graspable from the not.',
+        s:['行动与创意的开端','人际与直觉的开端','心智与挑战的开端','想法物质化的开端'],
+        se:['The beginning of action and creativity','The beginning of relationship and intuition','The beginning of mind and challenge','The beginning of an idea taking material form'] },
+      { n:'二', ne:'Two', t:'结合与对立', te:'Union and Opposition',
+        d:'两股力量：结合得好有加乘，结合不好则对立僵滞。',
+        de:'Two forces: well joined they multiply, badly joined they lock in opposition.',
+        s:['两种选择间考虑','人际关系的结合','两股势力的对立','两股势力间摆荡'],
+        se:['Weighing between two options','The joining of two people','Two forces in opposition','Swinging between two forces'] },
+      { n:'三', ne:'Three', t:'合作与初步成果', te:'Cooperation and First Results',
+        d:'初步成果：事业启航、关系和谐、工作合作。',
+        de:'First results: an enterprise under way, harmony in relationship, cooperation in work.',
+        s:['贸易合作的初步成果','人际合作的初步成果','三剑伤害的成果','工作合作的初步成果'],
+        se:['First results in trade and cooperation','First results in human cooperation','The outcome of a threefold wound','First results of work and craft'] },
+      { n:'四', ne:'Four', t:'稳定与秩序', te:'Stability and Order',
+        d:'初步达成后保持稳定，难免陷入狭隘与不满足。',
+        de:'Stability held after a first attainment; narrowness and discontent follow in course.',
+        s:['事业稳定后的庆祝','抽离情感进入冥思','找到庇护所安定','财务上稳如泰山'],
+        se:['Celebration after an enterprise settles','Withdrawal from feeling into contemplation','Rest in a shelter found','Financial ground held firm'] },
+      { n:'五', ne:'Five', t:'冲突与失落', te:'Conflict and Loss',
+        d:'四的稳定走到尽头，在五中瓦解。',
+        de:'The stability of four runs out, and breaks apart in five.',
+        s:['行动上的冲突','情感上的失落','带来伤害的冲突','财务的失落'],
+        se:['Conflict in action','Loss in feeling','Conflict that wounds','Loss in material affairs'] },
+      { n:'六', ne:'Six', t:'分享与妥协', te:'Sharing and Compromise',
+        d:'六＝一＋二＋三，初步圆满后与众人分享。',
+        de:'Six equals one plus two plus three: after a first wholeness, what is gained is shared.',
+        s:['与众人分享荣耀','给予与感情的馈赠','对伤害妥协、渐复元','大方分享金钱'],
+        se:['Glory shared with others','Giving, and the gift of feeling','Yielding over a wound, and slow recovery','Money shared generously'] },
+      { n:'七', ne:'Seven', t:'内省与奋斗', te:'Introspection and Striving',
+        d:'为突破障碍而进化，向内反省或向外突破。',
+        de:'Evolution toward the breaking of an obstacle: reflection inward, or breakthrough outward.',
+        s:['为得胜而奋战','陷入梦境内省','在奋斗中突围','小有成就后内省'],
+        se:['Striving for victory','Introspection sunk in dream','Breaking out through struggle','Introspection after modest gain'] },
+      { n:'八', ne:'Eight', t:'评估与行动', te:'Assessment and Action',
+        d:'重新评估后行动，推动事情前进。',
+        de:'Action after reassessment, moving matters forward.',
+        s:['行动迅速无比','情感评估后行动','受限、需评估后脱离','工作孜孜不倦'],
+        se:['Action of great speed','Feeling weighed, then acted upon','Restriction, and release after assessment','Unwearied work'] },
+      { n:'九', ne:'Nine', t:'成果与独处', te:'Fulfilment and Solitude',
+        d:'达到该花色的饱满，却流于孤独。',
+        de:'The fullness of the suit is reached, and passes into solitude.',
+        s:['独自度过难关','情感上独享欢乐','夜半独自承受痛苦','园中独享财富'],
+        se:['Enduring hardship alone','Joy in feeling, held alone','Pain borne alone at night','Wealth enjoyed alone in a garden'] },
+      { n:'十', ne:'Ten', t:'完成与转化', te:'Completion and Transformation',
+        d:'一个循环的终结，暗藏表现过度之危。',
+        de:'The close of a cycle, holding within it the risk of excess.',
+        s:['行动有负担、需放手','人际情感的圆满','伤害完成、转为希望','财富完成、需转化'],
+        se:['Action become a burden that must be set down','The fullness of feeling between people','A wound brought to its end, turning into hope','Wealth brought to its end, in need of transformation'] }
+    ],
+    /* 宫廷四阶 × 四花色 */
+    ranks: [
+      { n:'侍从', ne:'Page', t:'学习', te:'Learning',
+        d:'象征学习的阶段，代表好奇、讯息与初学。',
+        de:'Symbolises the stage of learning; stands for curiosity, messages and the first lesson.',
+        s:['探索 · 讯息 · 热忱','想象 · 敏感 · 讯息','观察 · 警觉 · 讯息','学习 · 务实 · 讯息'],
+        se:['Exploration · Messages · Enthusiasm','Imagination · Sensitivity · Messages','Observation · Alertness · Messages','Study · Practicality · Messages'] },
+      { n:'骑士', ne:'Knight', t:'行动', te:'Action',
+        d:'象征行动的阶段，代表将特质推向极端的进取。',
+        de:'Symbolises the stage of action; stands for the drive that pushes a quality to its extreme.',
+        s:['行动 · 冒险 · 冲劲','浪漫 · 理想 · 追求','果决 · 进取 · 冲劲','踏实 · 责任 · 勤恳'],
+        se:['Action · Adventure · Drive','Romance · Idealism · Pursuit','Decisiveness · Enterprise · Drive','Steadiness · Responsibility · Diligence'] },
+      { n:'王后', ne:'Queen', t:'内化', te:'Inward Holding',
+        d:'象征内化的阶段，代表力量转为照看与滋养。',
+        de:'Symbolises the stage of inward holding; stands for force turned into tending and nurture.',
+        s:['自信 · 热情 · 独立','共情 · 直觉 · 温柔','理性 · 独立 · 清晰','务实 · 滋养 · 安稳'],
+        se:['Confidence · Passion · Independence','Empathy · Intuition · Gentleness','Reason · Independence · Clarity','Practicality · Nurture · Security'] },
+      { n:'国王', ne:'King', t:'成熟', te:'Maturity',
+        d:'象征成熟的阶段，代表力量转为判断与掌控。',
+        de:'Symbolises the stage of maturity; stands for force turned into judgement and command.',
+        s:['领导 · 远见 · 魄力','包容 · 慈爱 · 沉稳','理智 · 权威 · 判断','成就 · 稳健 · 富足'],
+        se:['Leadership · Vision · Resolve','Inclusiveness · Compassion · Composure','Reason · Authority · Judgement','Achievement · Firmness · Abundance'] }
+    ]
+  };
+
+  /* ============ 读卦弹层用数据 ============ */
+  const GUIDE_HEX = {
+    /* 占辞：断辞 / 德辞 / 行事辞 */
+    terms: [
+      { g:'断辞 · 结果', ge:'Terms of outcome', items:[
+        { w:'吉', we:'Good', d:'顺遂、可得。断辞中最正面的一级。', de:'Favourable and attainable; the most positive of the judgement terms.' },
+        { w:'凶', we:'Ill', d:'失、害。断辞中最负面的一级。', de:'Loss and harm; the most negative of the terms.' },
+        { w:'悔', we:'Regret', d:'已失而可改。轻于凶，指事后悔悟。', de:'A loss already felt that may still be corrected; lighter than ill.' },
+        { w:'吝', we:'Shame', d:'惜而难。小有阻碍，不足成凶，多由迟疑狭隘。', de:'Petty obstruction falling short of ill, mostly from hesitation or narrowness.' },
+        { w:'无咎', we:'No fault', d:'无过可责。虽不为吉，然亦无失。', de:'No fault to be found; not good, yet without error.' },
+        { w:'厉', we:'Danger', d:'危。险在前，须戒惧。', de:'Peril ahead; the situation calls for caution.' }
+      ]},
+      { g:'德辞 · 四德与孚', ge:'The four virtues, and sincerity', items:[
+        { w:'元', we:'The great beginning', d:'始、大。元亨即大为亨通。', de:'Beginning and greatness; 元亨 is a great passage.' },
+        { w:'亨', we:'A way through', d:'通、达。亦通「享」，指荐献。', de:'Passage and flow; also read as offering.' },
+        { w:'利', we:'Gain in', d:'宜、利。宜于某方向、某事。', de:'What is fitting and beneficial, in a given direction or affair.' },
+        { w:'贞', we:'Firmness', d:'正而固。守正不移。', de:'Correctness held firm.' },
+        { w:'孚', we:'Trust', d:'信。诚在其中，可验于人。', de:'Sincerity within, verifiable in dealings.' }
+      ]},
+      { g:'行事辞 · 该不该动', ge:'Terms of action', items:[
+        { w:'有攸往', we:'Gain in setting out', d:'宜有所往、有所行。', de:'Fitting to set out, to act.' },
+        { w:'勿用', we:'Do not act', d:'不宜施用，不可妄动。', de:'Not to be employed; no rash movement.' },
+        { w:'利涉大川', we:'Gain in crossing', d:'宜涉险远行、成大事。', de:'Fitting to cross the great river: to take on risk and great affairs.' },
+        { w:'悔亡', we:'Regret fades', d:'先有悔，终得消除。', de:'A regret that was present is dissolved.' }
+      ]}
+    ],
+    /* 六位：自「上」而下排列，与卦画顺序一致 */
+    lines: [
+      { w:'上', we:'Top', t:'易知', te:'Easy to know', s:'外卦', se:'Outer',
+        d:'事已至终，反而显明。', de:'The matter has reached its end and lies plain.' },
+      { w:'五', we:'Fifth', t:'多功', te:'Much merit', s:'外卦 · 中', se:'Outer · middle',
+        d:'居上卦之中，是成事之位。', de:'In the middle of the upper trigram: the place where things are accomplished.' },
+      { w:'四', we:'Fourth', t:'多惧', te:'Much fear', s:'外卦', se:'Outer',
+        d:'贴近主位，离事最近，最须谨慎。', de:'Nearest the ruling place, closest to affairs, most in need of care.' },
+      { w:'三', we:'Third', t:'多凶', te:'Much ill', s:'内卦', se:'Inner',
+        d:'越过中位，进退皆难，易有过当。', de:'Past the middle, hard to advance or withdraw, prone to excess.' },
+      { w:'二', we:'Second', t:'多誉', te:'Much praise', s:'内卦 · 中', se:'Inner · middle',
+        d:'处下卦之中，易受认可与期待。', de:'In the middle of the lower trigram, readily acknowledged.' },
+      { w:'初', we:'First', t:'难知', te:'Hard to know', s:'内卦', se:'Inner',
+        d:'事物初起，情况尚不明朗。', de:'At the first stirring of a matter, its shape is not yet clear.' }
+    ],
+    /* 位的两条通则 */
+    linesNote: [
+      { h:'内外', he:'Inner and outer',
+        d:'下三爻为内卦，上三爻为外卦。内为所处之位，外为所往之境。',
+        de:'The lower three lines form the inner trigram, the upper three the outer: one is where a thing stands, the other where it goes.' },
+      { h:'爻名', he:'Naming a line',
+        d:'阳爻称九，阴爻称六。初、上两爻位名在前（初九、上六）；二至五爻爻性在前（九二、六三）。',
+        de:'A yang line is called nine, a yin line six. At the first and top places the position comes first (初九, 上六); from the second to the fifth, the polarity comes first (九二, 六三).' }
+    ],
+    /* 位的关系 */
+    relations: [
+      { h:'当位', he:'Correct place',
+        d:'初、三、五为阳位，二、四、上为阴位。阳居阳位、阴居阴位为当位，反之为不当位。',
+        de:'Places 1, 3, 5 are yang; 2, 4, 6 are yin. A line standing in a place of its own polarity is correct; otherwise incorrect.' },
+      { h:'得中', he:'Holding the middle',
+        d:'二为下卦之中，五为上卦之中。居中者多吉，五尤尊。',
+        de:'The second holds the middle of the lower trigram, the fifth that of the upper. Centred lines are mostly favourable, the fifth most of all.' },
+      { h:'应', he:'Correspondence',
+        d:'初与四、二与五、三与上两两相对。一阴一阳为相应，同为阴或同为阳为无应。',
+        de:'Lines 1–4, 2–5 and 3–6 stand opposite each other. Opposite polarity gives correspondence; like polarity gives none.' },
+      { h:'承乘比', he:'Support and override',
+        d:'阴在阳下为承，顺；阴在阳上为乘，逆。相邻两爻为比。',
+        de:'Yin below yang supports and follows; yin above yang overrides and resists. Neighbouring lines are compared.' }
+    ],
+    /* 卦与变 */
+    changes: [
+      { h:'内外相合', he:'Two trigrams',
+        d:'下卦为内，上卦为外。八卦取象（乾天、坤地、坎水、离火、震雷、艮山、巽风、兑泽）内外相叠，合成一卦之义。',
+        de:'The lower trigram is inner, the upper outer. The eight images — heaven, earth, water, fire, thunder, mountain, wind, lake — combine into the sense of the hexagram.' },
+      { h:'卦辞与彖象', he:'Judgement, Tuan, Xiang',
+        d:'卦辞断一卦之全体；彖释卦名与卦辞；大象取上下卦之象以言人事。',
+        de:'The Judgement speaks for the hexagram as a whole; the Tuan explains its name and text; the Great Image draws human affairs from the two trigrams.' },
+      { h:'卦时', he:'The time of a hexagram',
+        d:'每卦各当一时。如屯为初生之难，泰为上下之交，否为上下不交。',
+        de:'Each hexagram occupies a moment: Zhun the difficulty of first birth, Tai the meeting of above and below, Pi their separation.' },
+      { h:'动爻', he:'Changing lines',
+        d:'老阳九、老阴六为动，动则爻性反转；少阳七、少阴八不变。',
+        de:'Old yang 9 and old yin 6 move, and their polarity reverses; young yang 7 and young yin 8 stay as they are.' },
+      { h:'本卦与之卦', he:'Base and result',
+        d:'本卦为当下之局，之卦为所趋之变。',
+        de:'The base hexagram is the situation as it stands; the resulting hexagram is what it tends toward.' },
+      { h:'取用断法', he:'Which line governs',
+        d:'零爻变看本卦卦辞，一爻变看本爻，二爻变以上爻为主，三爻变看本卦与之卦的卦辞，四爻变取之卦下位不变爻，五爻变取之卦唯一不变爻，六爻变乾坤用九用六、余卦看之卦卦辞。',
+        de:'No changing line, read the Judgement; one, read that line; two, the upper line governs; three, read the Judgement and that of the resulting hexagram; four, take the unchanging lower line of the resulting hexagram; five, its single unchanging line; six, Qian reads Use Nine and Kun Use Six, the rest read the resulting Judgement.' }
+    ]
+  };
+
+  function openGuide(){
+    const g = GUIDE;
+    const SUIT_CN = ['权杖','圣杯','宝剑','星币'];
+    const SUIT_EN = ['Wds.','Cps.','Swds.','Pent.'];
+    el('guideBody').innerHTML = `
+      <div class="guide-head">
+        <h2>读 牌<span class="guide-en">How to Read</span></h2>
+        <div class="g-nav">
+          <button class="g-nav-btn" data-goto="g-major">大牌<em>Major</em></button>
+          <button class="g-nav-btn" data-goto="g-minor">小牌<em>Minor</em></button>
+          <button class="g-nav-btn" data-goto="g-number">数字<em>Numbers</em></button>
+          <button class="g-nav-btn" data-goto="g-court">宫廷<em>Court</em></button>
+        </div>
+      </div>
+
+      <div class="guide-scroll">
+      <div class="g-sec" id="g-major">
+        <h3>大阿卡纳 · 愚人之旅<span class="g-en">Major Arcana · Fool's Journey</span></h3>
+
+        <div class="g-stage">
+          ${g.stages.map(s=>`<div class="g-stage-item">
+            <div class="g-stage-h">${s.name}<span>${s.range}</span><em>${s.en}</em></div>
+            <p class="g-stage-c">${s.cards}<i class="en-l">${s.cardsEn}</i></p>
+            <p class="g-stage-d">${s.desc}<i class="en-l">${s.descEn}</i></p>
+          </div>`).join('')}
+        </div>
+
+        <h4 class="g-h4">逐牌 · 课题<span class="g-en">Card by Card</span></h4>
+        <ul class="g-journey">
+          ${g.journey.map(j=>`<li class="gj-card">
+            <div class="gj-h"><span class="gj-n">${j[0]}</span><b>${j[1]}</b><em>${j[2]}</em></div>
+            <p class="gj-c">${j[3]}</p>
+            <p class="gj-ce">${j[4]}</p>
+          </li>`).join('')}
+        </ul>
+
+        <h4 class="g-h4">成对 · 对照<span class="g-en">The Pairs</span></h4>
+        <ul class="g-pairs">
+          ${g.pairs.map(p=>`<li class="gp-card">
+            <div class="gp-h"><span class="gp-k"><b>${p[0]}</b><i>${p[1]}</i></span><span class="gp-x">×</span><span class="gp-k"><b>${p[2]}</b><i>${p[3]}</i></span></div>
+            <p class="gp-c">${p[4]}</p>
+            <p class="gp-ce">${p[5]}</p>
+          </li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="g-sec" id="g-minor">
+        <h3>小阿卡纳 · 阴阳与四要素<span class="g-en">Minor Arcana · Yin-Yang & Elements</span></h3>
+
+        <div class="g-yinyang">
+          <div class="gy-col">
+            <div class="gy-h">阳<span class="g-en">Yang</span></div>
+            ${g.yinyang.yang.items.map(it=>`<p><b>${it.s}</b><em>${it.se}</em>　${it.l} · ${it.y}<i class="en-l">${it.le} · ${it.ye}</i><span class="gy-sub">${it.k}<i class="en-l">${it.ke}</i></span></p>`).join('')}
+          </div>
+          <div class="gy-col">
+            <div class="gy-h">阴<span class="g-en">Yin</span></div>
+            ${g.yinyang.yin.items.map(it=>`<p><b>${it.s}</b><em>${it.se}</em>　${it.l} · ${it.y}<i class="en-l">${it.le} · ${it.ye}</i><span class="gy-sub">${it.k}<i class="en-l">${it.ke}</i></span></p>`).join('')}
+          </div>
+        </div>
+
+        <div class="g-elem">
+          ${g.elements.map(e=>`<div class="ge-item">
+            <div class="ge-h">${e.suit} · ${e.ele}<em>${e.suitEn} · ${e.en}</em></div>
+            <p class="ge-sign">${e.sign}<i class="en-l">${e.signEn}</i></p>
+            <p class="ge-key">${e.key}<i class="en-l">${e.keyEn}</i></p>
+            <p class="ge-trait">${e.trait}<i class="en-l">${e.traitEn}</i></p>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="g-sec" id="g-number">
+        <h3>数字 · 一到十<span class="g-en">Numbers 1–10</span></h3>
+        <div class="g-numx">
+          ${g.numbers.map(n=>`<div class="gnx">
+            <div class="gnx-h"><span class="gnx-n">${n.n}<i>${n.ne}</i></span><span class="gnx-t">${n.t}<i>${n.te}</i></span></div>
+            <p class="gnx-d">${n.d}<i class="en-l">${n.de}</i></p>
+            <ul class="gnx-s">
+              ${n.s.map((s,i)=>`<li><b>${SUIT_CN[i]}<i>${SUIT_EN[i]}</i></b>　${s}<i class="en-l">${n.se[i]}</i></li>`).join('')}
+            </ul>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="g-sec" id="g-court">
+        <h3>宫廷 · 四阶<span class="g-en">Court Cards</span></h3>
+        <div class="g-numx">
+          ${g.ranks.map(r=>`<div class="gnx">
+            <div class="gnx-h"><span class="gnx-n">${r.n}<i>${r.ne}</i></span><span class="gnx-t">${r.t}<i>${r.te}</i></span></div>
+            <p class="gnx-d">${r.d}<i class="en-l">${r.de}</i></p>
+            <ul class="gnx-s">
+              ${r.s.map((s,i)=>`<li><b>${SUIT_CN[i]}<i>${SUIT_EN[i]}</i></b>　${s}<i class="en-l">${r.se[i]}</i></li>`).join('')}
+            </ul>
+          </div>`).join('')}
+        </div>
+      </div>
+      </div>`;
+    el('guideMask').classList.add('show');
+    const scroller = el('guideBody').querySelector('.guide-scroll');
+    const navBtns = Array.from(el('guideBody').querySelectorAll('.g-nav-btn'));
+    const goTo = id => {
+      const t = el(id);
+      if(!t || !scroller) return;
+      /* 用相对滚动容器的实际位置计算，避免 offsetParent 不同造成偏差 */
+      const top = t.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+      scroller.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'smooth' });
+    };
+    if(scroller) scroller.scrollTop = 0;
+    if(navBtns[0]) navBtns[0].classList.add('on');
+    document.body.style.overflow = 'hidden';
+    navBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        goTo(b.dataset.goto);
+        navBtns.forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+      });
+    });
+    /* 滚动时同步高亮当前分块对应的按钮 */
+    if(scroller){
+      scroller.addEventListener('scroll', () => {
+        const base = scroller.getBoundingClientRect().top;
+        let cur = navBtns[0];
+        navBtns.forEach(b => {
+          const t = el(b.dataset.goto);
+          if(t && t.getBoundingClientRect().top - base <= 24) cur = b;
+        });
+        navBtns.forEach(x => x.classList.toggle('on', x === cur));
+      }, { passive: true });
+    }
+    focusIn('guideMask', 'guideClose');
+  }
+  function closeGuide(){ el('guideMask').classList.remove('show'); document.body.style.overflow=''; focusOut(); }
+  el('openGuide').addEventListener('click', () => openGuide());
+  el('guideClose').addEventListener('click', closeGuide);
+  el('guideMask').addEventListener('click', e => { if(e.target === el('guideMask')) closeGuide(); });
+
+  /* ============ 读卦弹层 ============ */
+  function openHexGuide(){
+    const H = GUIDE_HEX;
+    el('hexBody').innerHTML = `
+      <div class="guide-head">
+        <h2>读 卦<span class="guide-en">How to Read</span></h2>
+        <div class="g-nav">
+          <button class="g-nav-btn" data-goto="h-terms">占辞<em>Terms</em></button>
+          <button class="g-nav-btn" data-goto="h-lines">爻位<em>Lines</em></button>
+          <button class="g-nav-btn" data-goto="h-rel">位的关系<em>Relations</em></button>
+          <button class="g-nav-btn" data-goto="h-change">卦与变<em>Change</em></button>
+        </div>
+      </div>
+
+      <div class="guide-scroll">
+      <div class="g-sec" id="h-terms">
+        <h3>占辞 · 断语的词汇<span class="g-en">Divination Terms</span></h3>
+        <p class="g-lead">卦爻辞的判断落在句末的固定词上。以「贞吉」为例，贞是条件，吉是结果。<i class="en-l">The verdict of a line sits in a fixed word at its end. In 贞吉, perseverance is the condition and auspiciousness the result.</i></p>
+        ${H.terms.map(t=>`<h4 class="g-h4">${t.g}<span class="g-en">${t.ge}</span></h4>
+        <div class="g-terms">
+          ${t.items.map(it=>`<div class="g-term">
+            <div class="g-term-h"><b>${it.w}</b><em>${it.we}</em></div>
+            <p>${it.d}<i class="en-l">${it.de}</i></p>
+          </div>`).join('')}
+        </div>`).join('')}
+      </div>
+
+      <div class="g-sec" id="h-lines">
+        <h3>爻位 · 六爻的次序<span class="g-en">The Six Places</span></h3>
+        <p class="g-lead">六爻自下而上，初为始，上为终。位不变而爻变，故同一爻辞的吉凶，先看它落在哪一位。<i class="en-l">The six lines run upward from the first to the top. The places do not change, the lines do: where a line falls decides much of what it says.</i></p>
+        <div class="poslist">
+          ${H.lines.map(l=>`<div class="posrow">
+            <b>${l.w}</b>
+            <div><p>${l.d}<i class="en-l">${l.de}</i></p></div>
+            <div class="pr-s"><span>${l.t}</span><em>${l.s}</em></div>
+          </div>`).join('')}
+        </div>
+        <div class="g-rel">
+          ${H.linesNote.map(n=>`<div class="grel">
+            <div class="grel-h">${n.h}<em>${n.he}</em></div>
+            <p>${n.d}<i class="en-l">${n.de}</i></p>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="g-sec" id="h-rel">
+        <h3>位的关系 · 爻与爻<span class="g-en">Between Lines</span></h3>
+        <p class="g-lead">爻辞的吉凶，多由它与所处之位、与相对之爻的关系定。当位、得中、应、承乘四者合看，缺一则断语无据。<i class="en-l">The verdict of a line follows from how it stands to its place and to the line opposite. Correct place, the middle, correspondence and support are read together; take away one and the judgement loses its ground.</i></p>
+        <div class="g-rel">
+          ${H.relations.map(r=>`<div class="grel">
+            <div class="grel-h">${r.h}<em>${r.he}</em></div>
+            <p>${r.d}<i class="en-l">${r.de}</i></p>
+          </div>`).join('')}
+        </div>
+      </div>
+
+      <div class="g-sec" id="h-change">
+        <h3>卦与变 · 从本卦到之卦<span class="g-en">Hexagram and Change</span></h3>
+        <p class="g-lead">一卦先看内外两象如何相叠成义，再看动爻把哪一爻翻转，本卦言当下，之卦言所趋。<i class="en-l">Read first how the two trigrams combine into a sense, then which lines move. The base hexagram speaks of the present, the result of what it tends toward.</i></p>
+        <div class="g-rel one">
+          ${H.changes.map(c=>`<div class="grel">
+            <div class="grel-h">${c.h}<em>${c.he}</em></div>
+            <p>${c.d}<i class="en-l">${c.de}</i></p>
+          </div>`).join('')}
+        </div>
+        <p class="g-foot">取用一条与答案之书的断法一致；筮法与概率见「答案之书 · 易经运行逻辑」。<i class="en-l">The rule of selection matches the Oracle page; for the casting method and its odds, see How It Works under the I Ching Oracle.</i></p>
+      </div>
+      </div>`;
+    el('hexMask').classList.add('show');
+    const scroller = el('hexBody').querySelector('.guide-scroll');
+    const navBtns = Array.from(el('hexBody').querySelectorAll('.g-nav-btn'));
+    const goTo = id => {
+      const t = el(id);
+      if(!t || !scroller) return;
+      const top = t.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+      scroller.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'smooth' });
+    };
+    if(scroller) scroller.scrollTop = 0;
+    if(navBtns[0]) navBtns[0].classList.add('on');
+    document.body.style.overflow = 'hidden';
+    navBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        goTo(b.dataset.goto);
+        navBtns.forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+      });
+    });
+    if(scroller){
+      scroller.addEventListener('scroll', () => {
+        const base = scroller.getBoundingClientRect().top;
+        let cur = navBtns[0];
+        navBtns.forEach(b => {
+          const t = el(b.dataset.goto);
+          if(t && t.getBoundingClientRect().top - base <= 24) cur = b;
+        });
+        navBtns.forEach(x => x.classList.toggle('on', x === cur));
+      }, { passive: true });
+    }
+    focusIn('hexMask', 'hexClose');
+  }
+  function closeHexGuide(){ el('hexMask').classList.remove('show'); document.body.style.overflow=''; focusOut(); }
+  el('openHexGuide').addEventListener('click', () => openHexGuide());
+  el('hexClose').addEventListener('click', closeHexGuide);
+  el('hexMask').addEventListener('click', e => { if(e.target === el('hexMask')) closeHexGuide(); });
+
+  /* ============ 说明弹层 ============ */
+  function openIntro(){
+    el('introMask').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    focusIn('introMask', 'introClose');
+  }
+  function closeIntro(){ el('introMask').classList.remove('show'); document.body.style.overflow = ''; focusOut(); }
+  el('openIntro').addEventListener('click', openIntro);
+  el('introClose').addEventListener('click', closeIntro);
+  el('introMask').addEventListener('click', e => { if(e.target === el('introMask')) closeIntro(); });
+
+  /* ============ 分享图 ============ */
+  const SERIF = '"Songti SC","SimSun","Noto Serif SC","Source Han Serif SC",serif';
+  /* 分享图字阶：一套阶梯通吃三种书 —— 字号 / 字距 / 颜色 / 段后距，逐项对齐，
+     不按每本书各写一套，免得同一位置的字忽大忽小 */
+  const SH_T = {
+    brand:  { s: 34,   tr: 14,  c: 'rgba(214,183,124,.95)', g: 44 },
+    book:   { s: 20,   tr: 7,   c: 'rgba(201,162,77,.82)',  g: 50 },
+    bookEn: { s: 13.5, tr: 2.4, c: 'rgba(190,182,168,.58)', g: 44 },
+    title:  { s: 42,   tr: 4,   c: '#f0e7d3',               g: 56 },
+    sub:    { s: 17.5, tr: 1.8, c: 'rgba(190,182,168,.70)', g: 54 },
+    label:  { s: 18.5, tr: 6,   c: 'rgba(201,162,77,.78)',  g: 36 },
+    labelEn:{ s: 12.5, tr: 1.4, c: 'rgba(190,182,168,.52)', g: 38 },
+    quote:  { s: 29,   tr: 1.6, c: '#e8dfcc',               g: 40 },
+    read:   { s: 21,   tr: 1.3, c: 'rgba(232,223,204,.88)', g: 36 },
+    verdict:{ s: 31,   tr: 2.2, c: 'rgba(232,207,150,.96)', g: 46 },
+    trans:  { s: 17,   tr: 1.1, c: 'rgba(190,182,168,.68)', g: 38 },
+    meta:   { s: 15.5, tr: 1,   c: 'rgba(190,182,168,.48)', g: 34 },
+    metaEn: { s: 13.5, tr: .6,  c: 'rgba(190,182,168,.48)', g: 30 },
+    /* 所问：图里要留一句「问的什么」，否则日后翻看只剩一张签、不知从何而来。
+       g 是「行推进量」（单行块的 h 就等于 g），故须大于字高，否则两行贴死 */
+    qLabel: { s: 13,   tr: 2.2, c: 'rgba(201,162,77,.72)',  g: 34 },
+    qText:  { s: 19,   tr: 1.2, c: 'rgba(232,223,204,.86)', g: 56 }
+  };
+  /* 字宽：measureText 只给字宽，中文字距要自己加 */
+  function shW(x, t, tr){
+    let w = 0; for(const ch of t) w += x.measureText(ch).width + tr;
+    return t ? w - tr : 0;
+  }
+  function shText(x, t, cx, y, st){
+    x.font = `${st.s}px ${SERIF}`; x.fillStyle = st.c; x.textAlign = 'left';
+    let px = cx - shW(x, t, st.tr) / 2;
+    for(const ch of t){ x.fillText(ch, px, y); px += x.measureText(ch).width + st.tr; }
+  }
+  /* 行首禁则：这些字符不另起一行。引文收尾的「」若被挤到下一行，
+     会单剩一个括号，故宁可让上一行多一个字 */
+  const NO_START = '」』）〉】〕｝、。，．·；：？！…—';
+  function wrapCanvas(x, text, maxW, track){
+    const tr = track || 0, out = []; let line = '';
+    for(const ch of String(text)){
+      if(line && x.measureText(line + ch).width + line.length * tr > maxW){
+        if(ch === ' '){ out.push(line); line = ''; continue; }   /* 断在空格上，别把空格带到下一行行首 */
+        if(NO_START.includes(ch)){ line += ch; continue; }
+        if(/[A-Za-z0-9]/.test(ch)){
+          const sp = line.lastIndexOf(' ');
+          if(sp > 0){ out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; continue; }
+        }
+        out.push(line); line = ch;
+      } else line += ch;
+    }
+    if(line) out.push(line);
+    return out;
+  }
+  function closeShare(){ el('shareMask').classList.remove('show'); document.body.style.overflow = ''; focusOut(); }
+  el('shareClose').addEventListener('click', closeShare);
+  el('shareMask').addEventListener('click', e => { if(e.target === el('shareMask')) closeShare(); });
+  /* 分享图三段式：3:4 竖图 —— 页头贴顶、正文在页头与页脚之间取中、页脚贴底。
+     先量后画：行距按字号乘固定倍数，正文高度先算出来，再决定从哪一行落笔。 */
+  function drawShare(res){
+    const W = 1080, PAD = 104, MAXW = W - PAD * 2, CX = W / 2, H = 1440;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d');
+
+    /* 一段文字按字阶换行，返回相对行（dy 从 0 起）与整段高度 */
+    const seg = (k, t) => {
+      const st = SH_T[k];
+      if(!t || !st) return { rows: [], h: 0 };
+      x.font = `${st.s}px ${SERIF}`;
+      const ls = wrapCanvas(x, t, MAXW, st.tr), lh = Math.round(st.s * 1.42);
+      return { rows: ls.map((ln, i) => ({ t: ln, st, dy: i * lh })), h: (ls.length - 1) * lh + st.g };
+    };
+
+    /* 一、页头：自顶往下依次排，位置固定，三本书完全同一套 */
+    const head = [];
+    let y = 136;
+    const pushHead = (k, t) => {
+      const s = seg(k, t);
+      if(!s.rows.length) return;
+      s.rows.forEach(r => head.push({ t: r.t, st: r.st, y: y + r.dy }));
+      y += s.h;
+    };
+    pushHead('brand', '月 山 · 遗 响');
+    pushHead('book', res.book || '答案之书');
+    pushHead('bookEn', res.bookEn || '');
+    y += 4; head.push({ rule: 1, y }); y += 54;
+    const headEnd = y;
+
+    /* 二、正文：标题、副题、各行，先无坐标量一遍，得其总高 */
+    const body = [];
+    let by = 0;
+    const pushBody = (k, t) => {
+      const s = seg(k, t);
+      if(!s.rows.length) return;
+      s.rows.forEach(r => body.push({ t: r.t, st: r.st, y: by + r.dy }));
+      by += s.h;
+    };
+    if(res.q){ pushBody('qLabel', '问 · QUESTION'); pushBody('qText', res.q); }
+    pushBody('title', res.title || '');
+    pushBody('sub', res.sub || '');
+    (res.body || []).forEach(b => {
+      if(typeof b === 'string'){ pushBody('quote', b); return; }
+      if(b.k === 'rule'){ body.push({ rule: 2, y: by + 18 }); by += 48; return; }  /* 一道金线，把「断」与上文分开 */
+      pushBody(b.k || 'trans', b.t || '');
+      /* 中文在上，英文小字紧随其下，与网页内的排法一致 */
+      if(b.en) pushBody(b.k === 'label' ? 'labelEn' : 'metaEn', b.en);
+    });
+    const bodyH = Math.max(0, by - 6);
+
+    /* 三、定落笔处：正文在「页头底」与「页脚下缘」之间取中；排不下先压上间距，
+       仍排不下才加长画布 —— 合参多一句「断」，压一压即可守住 3:4。
+       FOOT 是正文下缘的硬线：页脚两行字的字顶约在底 −106，此处留 26px 余量。 */
+    const FOOT = 132;
+    const BOT = H - FOOT;
+    let H2 = H, start = headEnd + Math.max(46, (BOT - headEnd - bodyH) / 2);
+    if(start + bodyH > BOT){
+      const tight = headEnd + 30;
+      if(tight + bodyH <= BOT) start = tight;
+      else { H2 = Math.max(H, Math.round(tight + bodyH + FOOT)); start = tight; }
+    }
+    if(H2 !== H){ cv.height = H2; }
+    const xx = cv.getContext('2d');          /* 改高度会重置样式，重新取一次 */
+    const bottom = H2;
+
+    xx.fillStyle = '#0d0b13'; xx.fillRect(0, 0, W, H2);
+    xx.strokeStyle = 'rgba(201,162,77,.30)'; xx.lineWidth = 2; xx.strokeRect(44, 44, W - 88, H2 - 88);
+    xx.strokeStyle = 'rgba(201,162,77,.10)'; xx.lineWidth = 1; xx.strokeRect(58, 58, W - 116, H2 - 116);
+
+    head.forEach(r => {
+      if(r.rule){ xx.fillStyle = 'rgba(201,162,77,.34)'; xx.fillRect(CX - 60, r.y, 120, 1); return; }
+      shText(xx, r.t, CX, r.y, r.st);
+    });
+    body.forEach(r => {
+      if(r.rule){ xx.fillStyle = 'rgba(201,162,77,.34)'; xx.fillRect(CX - 56, start + r.y, 112, r.rule); return; }
+      shText(xx, r.t, CX, start + r.y, r.st);
+    });
+
+    const d = new Date();
+    const ds = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+    shText(xx, '不作预测 · 仅供参照', CX, bottom - 100, { s: 14.5, tr: 2.4, c: 'rgba(190,182,168,.42)' });
+    shText(xx, 'Not for divination · For reference only', CX, bottom - 79, { s: 12, tr: 1.2, c: 'rgba(190,182,168,.34)' });
+    shText(xx, ds, CX, bottom - 55, { s: 14.5, tr: 1.6, c: 'rgba(190,182,168,.52)' });
+
+    const url = cv.toDataURL('image/png');
+    el('shareImg').src = url;
+    el('shareDl').href = url;
+    el('shareDl').download = `月山-${ds.replace(/\./g,'')}.png`;
+    el('shareMask').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    focusIn('shareMask', 'shareClose');
+  }
+  function safeShare(res){
+    /* 抽签返回体是 {head, html, links, share}，分享图只吃其中的 share 载荷 */
+    const data = (res && res.share) ? res.share : (res || {});
+    try { drawShare(data); }
+    catch(err){
+      console.warn('[share] failed', err);
+      el('shareImg').removeAttribute('src');
+      el('shareDl').removeAttribute('href');
+      el('shareImg').alt = '生成失败 · Failed to render';
+      el('shareMask').classList.add('show');
+      notice('存图失败：' + (err && err.message ? err.message : '原因未知'),
+             'Could not save the image: ' + (err && err.message ? err.message : 'unknown reason'));
+      focusIn('shareMask', 'shareClose');
+    }
+  }
+
+  /* ============ 详情存图：交给浏览器打印 ============
+     详情内容长且字段不一（牌有画面/正逆位，卦有卦辞/六爻），
+     用 canvas 手排既要逐块折行、又必然面对溢出与高度暴涨；
+     打印则原样保留字体、牌图与全部爻辞，落纸由 @media print 单独接管，
+     「另存为 PDF」即是成品。此按钮只负责唤起打印。 */
+  function printDetail(){
+    if(curIdx < 0 || !curList[curIdx]) return;
+    /* 只在按本按钮时接管版式：body 挂 printing 类，打印样式据此只留这一张 sheet。
+       这样用户自己按 Ctrl+P（弹窗没开）时不受影响，仍按原样打印。 */
+    document.body.classList.add('printing');
+    try{ window.print(); }
+    catch(err){
+      notice('无法唤起打印：' + (err && err.message ? err.message : '原因未知'),
+             'Could not open the print dialog: ' + (err && err.message ? err.message : 'unknown reason'));
+    }
+    finally{ document.body.classList.remove('printing'); }
+  }
+  el('dtlPrint').addEventListener('click', printDetail);
+
+  /* ============ 打开某一牌 / 某一卦 ============ */
+  function showTarot(name){
+    const list = window.TAROT || [];
+    const i = list.findIndex(c => c.name === name);
+    if(i < 0) return false;
+    openModal(list, i, paintTarot);
+    el('prev').disabled = i <= 0;
+    el('next').disabled = i >= list.length - 1;
+    return true;
+  }
+  function showHex(hexName, yaoTag){
+    const list = window.YIJING || [];
+    const key = hexKey(hexName);
+    const i = list.findIndex(h => h.name === key || h.full === hexName || `${h.name}卦` === hexName);
+    if(i < 0) return false;
+    openModal(list, i, paintHex);
+    el('prev').disabled = i <= 0;
+    el('next').disabled = i >= list.length - 1;
+    if(yaoTag){
+      const h = list[i];
+      let k = -1;
+      for(let j = 0; j < 6; j++){ if(yaoName(h, j) === yaoTag) k = j; }
+      if(k >= 0) setTimeout(() => {
+        const it = el('sheetBody').querySelector(`.yaoitem[data-i="${k}"]`);
+        if(it){ it.classList.add('focus'); it.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      }, 220);
+    }
+    return true;
+  }
+  /* 统一跳转入口：先关其余遮罩，避免多弹层叠在一起 */
+  /* 失败可见化：跳转/存图不成时给一句话，而不是毫无反应 */
+  let toastTimer = null;
+  /* 提示条统一中英两句：中文在上，英文小字在下 */
+  function escHTML(s){
+    return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  }
+  function notice(msg, en){
+    let t = el('toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'toast'; t.className = 'toast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.innerHTML = escHTML(msg) + (en ? `<span class="toast-en">${escHTML(en)}</span>` : '');
+    requestAnimationFrame(() => t.classList.add('show'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+  }
+  function openDetail(kind, a, b){
+    closeIntro(); closeShare();
+    try{
+      const ok = (kind === 'tarot') ? showTarot(a) : showHex(a, b);
+      if(ok === false){
+        console.warn('[detail] not found', kind, a, b);
+        notice(`无此记录：${a || ''}${b ? ' · ' + b : ''}`,
+               `No such entry: ${a || ''}${b ? ' · ' + b : ''}`);
+      }
+    }catch(err){
+      console.warn('[detail] failed', kind, a, b, err);
+      notice('打开失败：' + (err && err.message ? err.message : '原因未知'),
+             'Could not open: ' + (err && err.message ? err.message : 'unknown reason'));
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && el('guideMask').classList.contains('show')) closeGuide();
+    if(e.key === 'Escape' && el('hexMask').classList.contains('show')) closeHexGuide();
+    if(e.key === 'Escape' && el('introMask').classList.contains('show')) closeIntro();
+    if(e.key === 'Escape' && el('shareMask').classList.contains('show')) closeShare();
+  });
+
+  /* ============ 主视图切换 ============ */
+  document.querySelectorAll('.tab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(x => {
+        x.classList.remove('on');
+        x.setAttribute('aria-selected', 'false');
+      });
+      t.classList.add('on');
+      t.setAttribute('aria-selected', 'true');
+      ['tarot','yijing','answers'].forEach(v => {
+        el('view-' + v).classList.toggle('hidden', v !== t.dataset.view);
+      });
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+  });
+
+  /* ============ 塔罗 ============ */
+  const SUIT = {
+    major:{label:'大阿卡纳',en:'MAJOR ARCANA',glyph:'✦'},
+    wands:{label:'权杖 · 火',en:'WANDS · FIRE',glyph:'❖'},
+    cups:{label:'圣杯 · 水',en:'CUPS · WATER',glyph:'☾'},
+    swords:{label:'宝剑 · 风',en:'SWORDS · AIR',glyph:'✧'},
+    pentacles:{label:'星币 · 土',en:'PENTACLES · EARTH',glyph:'◈'}
+  };
+  const ORDER = ['major','wands','cups','swords','pentacles'];
+  let filter='all', q='', tarotList=[];
+
+  function tMatch(c){
+    if(filter !== 'all' && c.suit !== filter) return false;
+    if(!q) return true;
+    return (c.name + c.en + (c.key||[]).join('') + (c.keyEn||[]).join('')).toLowerCase().includes(q.toLowerCase());
+  }
+  function renderTarot(){
+    tarotList = TAROT.filter(tMatch);
+    const main = el('main'); main.innerHTML = '';
+    if(!tarotList.length){ main.innerHTML = '<p class="empty">无此牌<span>No such card</span></p>'; return; }
+    ORDER.filter(s => tarotList.some(c => c.suit === s)).forEach(s => {
+      const items = tarotList.filter(c => c.suit === s);
+      const info = SUIT[s];
+      const sec = document.createElement('section');
+      sec.innerHTML = `<div class="sec"><h2>${info.label}</h2><em>${info.en} · ${items.length}</em></div>`;
+      const grid = document.createElement('div'); grid.className = 'grid';
+      items.forEach(c => {
+        const d = document.createElement('div'); d.className = 'card';
+        d.innerHTML = `<div class="num">${c.num||''}</div>
+          <div class="thumb"><img src="img/${c.id}.jpg" alt="${c.name}" loading="lazy"
+            onerror="this.parentNode.classList.add('noimg')"><span class="glyph">${info.glyph}</span></div>
+          <div class="cname">${c.name}</div><div class="ckey">${(c.key||[]).slice(0,3).join(' · ')}${(c.keyEn&&c.keyEn.length)?`<span class="ckey-en">${c.keyEn.slice(0,3).join(' · ')}</span>`:''}</div>`;
+        d.addEventListener('click', () => {
+          const idx = tarotList.indexOf(c);
+          openModal(tarotList, idx, paintTarot);
+          el('prev').disabled = idx <= 0;
+          el('next').disabled = idx >= tarotList.length - 1;
+        });
+        grid.appendChild(d);
+      });
+      sec.appendChild(grid); main.appendChild(sec);
+    });
+  }
+  /* 牌义：逐条拆分则渲染为条目，单段则保持原样 */
+  function posHTML(txt){
+    if(!txt) return '<p class="pos"></p>';
+    if(txt.indexOf('\n') < 0) return `<p class="pos">${txt}</p>`;
+    const lis = txt.split('\n').map(t => {
+      const i = t.indexOf('：');
+      return `<span class="li">${i > 0 ? `<span class="lb">${t.slice(0,i)}</span>${t.slice(i)}` : t}</span>`;
+    }).join('');
+    return `<p class="pos posl">${lis}</p>`;
+  }
+  function paintTarot(c){
+    const info = SUIT[c.suit];
+    const symHTML = (c.sym && c.sym.length)
+      ? `<div class="sym-h">画 面<span class="sym-en">Imagery</span></div><ul class="sym">${c.sym.map((s,idx)=>{
+          const i = s.indexOf('｜');
+          const t = i > 0 ? s.slice(0,i) : s;
+          const v = i > 0 ? s.slice(i+1) : '';
+          const en = (c.symEn && c.symEn[idx]) ? c.symEn[idx] : '';
+          const j = en.indexOf('｜');
+          const et = j > 0 ? en.slice(0,j) : '';
+          const ev = j > 0 ? en.slice(j+1) : '';
+          return `<li><span class="st">${t}${et?`<i class="st-en">${et}</i>`:''}</span><span class="sv">${v}${ev?`<i class="sv-en">${ev}</i>`:''}</span></li>`;
+        }).join('')}</ul>`
+      : '';
+    el('sheetBody').innerHTML = `
+      <div class="s-head">
+        <div class="s-card"><img src="img/${c.id}.jpg" alt="${c.name}" onerror="this.parentNode.style.display='none'"></div>
+        <div class="s-meta">
+          <div class="s-num">${info.label} · ${c.num||''}</div>
+          <h2 class="s-name">${c.name}</h2>
+          <div class="s-en">${c.en}</div>
+          <div class="keys">${(c.key||[]).map(k=>`<span class="key">${k}</span>`).join('')}</div>
+          ${(c.keyEn&&c.keyEn.length)?`<div class="keys-en">${c.keyEn.join(' · ')}</div>`:''}
+          ${symHTML}
+        </div>
+      </div>
+      <div class="block-h">正 位<span class="block-en">Upright</span></div>${posHTML(c.up)}${c.upEn?`<p class="pos-en">${c.upEn}</p>`:''}
+      <div class="block-h">逆 位<span class="block-en">Reversed</span></div>${posHTML(c.rev)}${c.revEn?`<p class="pos-en">${c.revEn}</p>`:''}
+      ${noteHTML(c.id)}`;
+  }
+
+  /* 意象只读 notes.js：有内容才出现，空着整块不渲染 */
+  function noteHTML(id){
+    const arr = ((window.NOTES || {})[id] || []).filter(s => s && s.trim());
+    if(!arr.length) return '';
+    return `<div class="block-h">意 象<span class="block-en">Notes</span></div><p class="poem">${arr.join('\n')}</p>`;
+  }
+
+  /* ============ 六十四卦 ============ */
+  const TRI = {乾:'111',兑:'110',离:'101',震:'100',巽:'011',坎:'010',艮:'001',坤:'000'};
+  let gf='all', gq='', hexList=[];
+
+  function bits(h){ return TRI[h.lower] + TRI[h.upper]; }   // 自下而上六爻
+  function barsHTML(h, cls){
+    const b = bits(h);
+    let out = '';
+    for(let i = 5; i >= 0; i--){                    // 自上而下渲染
+      out += `<div class="ln ${b[i]==='0'?'yin':''}"></div>`;
+    }
+    return cls ? `<div class="${cls}">${out}</div>` : out;
+  }
+  function gMatch(h){
+    if(gf !== 'all' && ('上' + h.upper) !== gf) return false;
+    if(!gq) return true;
+    return (h.name + h.full + (h.key||[]).join('') + (h.keyEn||[]).join('')).toLowerCase().includes(gq.toLowerCase());
+  }
+  function renderYijing(){
+    hexList = YIJING.filter(gMatch);
+    const main = el('mainY'); main.innerHTML = '';
+    if(!hexList.length){ main.innerHTML = '<p class="empty">无此卦<span>No such hexagram</span></p>'; return; }
+    const grid = document.createElement('div'); grid.className = 'grid-hex';
+    hexList.forEach(h => {
+      const d = document.createElement('div'); d.className = 'hex';
+      d.innerHTML = `<div class="hnum">第 ${h.n} 卦</div>
+        <div class="bars">${barsHTML(h)}</div>
+        <div class="hn">${h.name}</div>
+        ${h.en?`<div class="hen">${h.en}</div>`:''}
+        <div class="hs">${h.upper}上${h.lower}下</div>`;
+      d.addEventListener('click', () => {
+        const idx = hexList.indexOf(h);
+        openModal(hexList, idx, paintHex);
+        el('prev').disabled = idx <= 0;
+        el('next').disabled = idx >= hexList.length - 1;
+      });
+      grid.appendChild(d);
+    });
+    const sec = document.createElement('section');
+    sec.innerHTML = `<div class="sec"><h2>六十四卦</h2><em>I CHING · ${hexList.length}</em></div>`;
+    sec.appendChild(grid); main.appendChild(sec);
+  }
+  function paintHex(h){
+    const yr = h.yaoRead || [];
+    const ye = h.yaoEn || [];
+    const yaoBlock = (h.yao && h.yao.length === 6) ? `
+      <div class="block-h">六 爻<span class="block-en">Lines</span></div>
+      <div class="yaolist">
+        ${h.yao.map((t,i) => `<div class="yaoitem" data-i="${i}">
+            <span class="yaoname">${yaoName(h,i)}</span>
+            <div class="yaobody">
+              <span class="yaotext">${t}</span>
+              ${ye[i] ? `<span class="yaoen">${ye[i]}</span>` : ''}
+              ${yr[i] ? `<span class="yaoread">${yr[i]}</span>` : ''}
+            </div>
+          </div>`).reverse().join('')}
+      </div>` : '';
+    el('sheetBody').innerHTML = `
+      <div class="s-num">第 ${h.n} 卦 · ${h.full} · ${h.upper}上${h.lower}下</div>
+      <h2 class="s-name">${h.name}</h2>
+      ${h.en ? `<div class="s-en">${h.en}</div>` : ''}
+      ${barsHTML(h,'bigbars')}
+      <div class="keys">${(h.key||[]).map(k=>`<span class="key">${k}</span>`).join('')}</div>
+      ${(h.keyEn&&h.keyEn.length)?`<div class="keys-en">${h.keyEn.join(' · ')}</div>`:''}
+      <div class="block-h">卦 辞<span class="block-en">Judgement</span></div>
+      <p class="pos">${h.text}</p>
+      ${h.textEn ? `<p class="pos-en">${h.textEn}</p>` : ''}
+      ${h.textRead ? `<p class="gloss"><span class="gl-lb">今译</span>${h.textRead}</p>` : ''}
+      ${yaoBlock}
+      ${noteHTML('hex-' + String(h.n).padStart(2,'0'))}`;
+  }
+
+  /* ============ 答案之书 ============ */
+  const ORACLE = window.ORACLE || [];
+  const ORACLE_MAP = {}; ORACLE.forEach(o => ORACLE_MAP[o.id] = o);
+  /* 用九、用六：乾坤六爻皆变时所取，朱子断法特例。不计入 448 条，卦页亦不列 */
+  const USE_YAO = {
+    '乾': { tag:'用九', tagEn:'Use Nine', t:'见群龙无首，吉。', read:'六爻皆变，乾卦取用九：群龙并见而不以首领自居，吉。',
+            en:'Use nine: a flight of dragons, with no head among them. Good.' },
+    '坤': { tag:'用六', tagEn:'Use Six', t:'利永贞。', read:'六爻皆变，坤卦取用六：宜于永久守持正固。',
+            en:'Use six: gain in lasting firmness.' }
+  };
+  /* 爻位断语：初难知、二多誉、三多凶、四多惧、五多功、上易知（《系辞下》） */
+  const POS_RULE = [
+    ["初爻：其初难知。事物初起，情况尚不明朗。",
+     "The first line: the beginning is hard to know; at the outset the matter is still unclear."],
+    ["二爻：二多誉。位置得中，易受认可与期待。",
+     "The second line: the second place is much praised; being centered, it draws recognition and expectation."],
+    ["三爻：三多凶。越过中位，进退皆难，易有过当。",
+     "The third line: the third place is much endangered; past the center, advance and retreat are both hard, and excess comes easily."],
+    ["四爻：四多惧。贴近主位，离事最近，最需谨慎。",
+     "The fourth line: the fourth place is much feared; near the ruling place and closest to the matter, it asks the most care."],
+    ["五爻：五多功。居上卦之中，是成事之位。",
+     "The fifth line: the fifth place is much accomplished; at the center of the upper trigram, it is where things are carried through."],
+    ["上爻：其上易知。事物终局，反而清晰可见。",
+     "The top line: the end is easy to know; at the close of a matter it stands plainly in view."]
+  ];
+  function yaoName(hex, i){
+    const b = bits(hex)[i];
+    const y = b === '1' ? '九' : '六';
+    const pos = ['初','二','三','四','五','上'][i];
+    return (i === 0 || i === 5) ? pos + y : y + pos;
+  }
+  /* 爻名英译（通行惯例：初九 = Nine at the beginning；此处只拼位次与阴阳，不涉译句） */
+  function yaoNameEn(hex, i){
+    const b = bits(hex)[i];
+    const num = b === '1' ? 'Nine' : 'Six';
+    const pos = ['beginning','second','third','fourth','fifth','top'][i];
+    return (i === 0 || i === 5) ? `${num} at the ${pos}` : `${num} in the ${pos} place`;
+  }
+  /* 大衍筮法：三变成爻，十八变而成卦
+     老阳 9 三/十六 · 少阳 7 五/十六 · 少阴 8 七/十六 · 老阴 6 一/十六
+     六与九为变爻，其爻性反转而得之卦 */
+  const TRI_REV = {}; Object.keys(TRI).forEach(k => TRI_REV[TRI[k]] = k);
+  const HEX_MAP = {}; YIJING.forEach(h => HEX_MAP[TRI[h.lower] + TRI[h.upper]] = h);
+  function castYao(){
+    const r = Math.floor(Math.random() * 16);
+    return r < 1 ? 6 : r < 6 ? 7 : r < 13 ? 8 : 9;
+  }
+  function castHex(){
+    const vals = []; for(let i = 0; i < 6; i++) vals.push(castYao());
+    const b = vals.map(v => (v === 7 || v === 9) ? '1' : '0').join('');
+    const moving = [];
+    vals.forEach((v, i) => { if(v === 6 || v === 9) moving.push(i); });
+    return { vals, bits: b, hex: HEX_MAP[b], moving };
+  }
+  function flipBits(b, idxs){
+    const a = b.split('');
+    idxs.forEach(i => { a[i] = a[i] === '1' ? '0' : '1'; });
+    return a.join('');
+  }
+  /* 断法依朱熹《易学启蒙》：零爻变看本卦卦辞，一爻变看本爻，
+     二爻变以上爻为主，三爻变看本卦与之卦的卦辞，四爻变取之卦下位不变爻，
+     五爻变取之卦唯一不变爻，六爻皆变乾坤用九用六、余卦以之卦卦辞断 */
+  function drawYijing(){
+    const c = castHex();
+    if(!c.hex) return drawYijing();
+    const mv = c.moving, n = mv.length;
+    let src = c.hex, idx = -1, rule = '', ruleEn = '', via = '', viaEn = '', zhiHex = null;
+
+    if(n === 0){
+      rule = '六爻不变，以本卦卦辞断。';
+      ruleEn = 'No changing line: judged by the judgement of the hexagram itself.';
+    }
+    else if(n === 1){
+      idx = mv[0]; rule = POS_RULE[mv[0]][0]; ruleEn = POS_RULE[mv[0]][1];
+    }
+    else if(n === 2){
+      idx = mv[1];
+      rule = '二爻皆变，以较上的一爻为主。';
+      ruleEn = 'Two changing lines: the upper of the two governs.';
+    }
+    else if(n === 3){
+      /* 三爻变，朱子：占本卦及之卦之卦辞，本卦为贞，之卦为悔 */
+      zhiHex = HEX_MAP[flipBits(c.bits, mv)];
+      rule = '三爻变，以本卦与之卦的卦辞断，本卦为贞，之卦为悔。';
+      ruleEn = 'Three changing lines: judged by both judgements, the original as what is inner, the result as what comes.';
+      if(zhiHex){ via = ` → ${zhiHex.full}`; viaEn = ` → ${zhiHex.en}`; }
+    }
+    else {
+      src = HEX_MAP[flipBits(c.bits, mv)];
+      const stable = [0,1,2,3,4,5].filter(i => mv.indexOf(i) < 0);
+      if(n === 4){
+        idx = stable[0];
+        rule = '四爻变，以之卦两个不变爻断，取较下者。';
+        ruleEn = 'Four changing lines: judged by the two unchanging lines of the resulting hexagram, the lower one taken.';
+      }
+      else if(n === 5){
+        idx = stable[0];
+        rule = '五爻变，以之卦唯一不变之爻断。';
+        ruleEn = 'Five changing lines: judged by the single unchanging line of the resulting hexagram.';
+      }
+      else if(USE_YAO[c.hex.name]){
+        rule = `六爻皆变，${c.hex.name}卦取${USE_YAO[c.hex.name].tag}。`;
+        ruleEn = `All six lines change: in the hexagram ${c.hex.name}, ${USE_YAO[c.hex.name].tagEn} is taken.`;
+      }
+      else {
+        rule = '六爻皆变，以之卦卦辞断。';
+        ruleEn = 'All six lines change: judged by the judgement of the resulting hexagram.';
+      }
+      via = ` → ${src.full}`; viaEn = ` → ${src.en}`;
+    }
+    if(!src) return drawYijing();
+
+    /* 乾坤六爻皆变：朱子取用九、用六，不用之卦卦辞 */
+    const yong = (n === 6 && USE_YAO[c.hex.name]) ? USE_YAO[c.hex.name] : null;
+    if(yong) src = c.hex;
+    const quote = yong ? yong.t : (idx >= 0 ? src.yao[idx] : src.text);
+    const read = yong ? yong.read : ((idx >= 0 ? (src.yaoRead || [])[idx] : src.textRead) || '');
+    const quoteEn = yong ? yong.en : ((idx >= 0 ? (src.yaoEn || [])[idx] : src.textEn) || '');
+    const yaoTag = yong ? ` · ${yong.tag}` : (idx >= 0 ? ` · ${yaoName(src, idx)}` : ' · 卦辞');
+    const cntTag = n === 0 ? '六爻不变' : n === 6 ? '六爻皆变' : `${n} 爻变`;
+    const cntTagEn = n === 0 ? 'no changing line' : n === 6 ? 'all six lines change'
+                   : `${n} changing line${n > 1 ? 's' : ''}`;
+    const zhiNote = zhiHex ? `之卦 ${zhiHex.full}：「${zhiHex.text}」` : '';
+    const zhiNoteEn = zhiHex && zhiHex.textEn
+      ? `Resulting hexagram · ${zhiHex.en} — “${zhiHex.textEn}”` : '';
+    return {
+      head: `${c.hex.full}${via}${yaoTag} · ${cntTag}`,
+      html: `<span class="a-quote">「${quote}」</span>`
+          + (quoteEn ? `<span class="a-en">${quoteEn}</span>` : '')
+          + (read ? `<span class="a-read">${read}</span>` : '')
+          + (zhiHex ? `<span class="a-note">${zhiNote}${zhiNoteEn ? `<i>${zhiNoteEn}</i>` : ''}</span>` : '')
+          + `<span class="a-note">${rule}${ruleEn ? `<i>${ruleEn}</i>` : ''}</span>`,
+      links: [{ kind: 'hex', hex: `${src.name}卦`, yao: idx >= 0 ? yaoName(src, idx) : '',
+                label: '看这一卦', en: 'Hexagram' }],
+      share: { book: '易经答案之书', bookEn: 'I Ching Oracle',
+               title: `${src.full}${yaoTag}`,
+               sub: [hexEn(`${hexKey(src.name)}卦`, idx >= 0 ? yaoName(src, idx) : '').name,
+                     idx >= 0 ? yaoNameEn(src, idx) : ''].filter(Boolean).join(' · '),
+               body: [ { k: 'label', t: `本 卦 · ${c.hex.full} · ${cntTag}${via}`,
+                         en: `Original hexagram · ${c.hex.en} · ${cntTagEn}${viaEn}` },
+                       { k: 'quote', t: `「${quote}」` },
+                       { k: 'trans', t: quoteEn },
+                       { k: 'read',  t: read },
+                       ...(zhiHex ? [{ k: 'meta', t: zhiNote, en: zhiNoteEn }] : []),
+                       { k: 'meta',  t: rule, en: ruleEn } ] }
+    };
+  }
+  function drawTarot(){
+    const list = window.TAROT || [];
+    const c = list[Math.floor(Math.random() * list.length)];
+    const o = ORACLE_MAP[c.id] || {up:'', rev:''};
+    const rev = Math.random() < 0.5;
+    const zh = (rev ? (o.rev || c.rev) : (o.up || c.up) || '').split('\n')[0];
+    const en = (rev ? (o.revEn || c.revEn) : (o.upEn || c.upEn) || '');
+    return {
+      head: `${c.name} · ${c.en} · ${rev ? '逆位' : '正位'}`,
+      html: `<span class="a-quote">${zh}</span>` + (en ? `<span class="a-en">${en}</span>` : ''),
+      links: [{ kind: 'tarot', name: c.name, label: '看这张牌', en: 'Card' }],
+      share: { book: '塔罗答案之书', bookEn: 'Tarot Oracle',
+               title: `${c.name} · ${rev ? '逆位' : '正位'}`,
+               sub: `${c.en} · ${rev ? 'Reversed' : 'Upright'}`,
+               body: [ { k: 'quote', t: `「${zh}」` }, { k: 'trans', t: en } ] }
+    };
+  }
+  /* ============ 合参答案之书 · 39 组 ============ */
+  /* [族, 母题, 小格, 塔罗, 易经, 依据, 强度] */
+  const PAIRS = [
+    /* A 等与察 · 等待 5 */
+    ['A','等待','徘徊不进','宝剑二正「双眼蒙布。此时决断，两边皆失。」','屯卦初九「磐桓，利居贞，利建侯。」','同为不能进，故守','稳','Shadowed, Not Advancing','Held back at the gate; gain in staying firm, gain in setting up helpers.','Both cannot advance; hence hold.'],
+    ['A','等待','守常待时','权杖一逆「柴还湿。此时点火，只冒烟。」','需卦初九「需于郊，利用恒，无咎。」','同为时候未到，守常','稳','Keeping to the Constant','Waiting in the open country: gain in keeping to the constant; no fault.','The time is not yet; keep to the constant.'],
+    ['A','等待','安处得养','权杖三正「船已出港。此时只等它回。」','需卦九五「需于酒食，贞吉。」','同为安处而候，不急于成','稳','Resting, Well Fed','Waiting with meat and drink: firmness is good.','Both wait at ease; neither hurries the outcome.'],
+    ['A','等待','脱险带伤','宝剑六正「船已离岸。带着伤走，也好过留下。」','需卦六四「需于血，出自穴。」','同为离险地而前行','稳','Out of Danger, Bearing Wounds','Waiting in blood: come out of the pit.','Both leave the dangerous ground and go on.'],
+    ['A','等待','来者自来','圣杯骑士正「马蹄在远处。等着，比迎出去更稳。」','需卦上六「入于穴，有不速之客三人来，敬之终吉。」','同为不迎而自来，受之则吉','稳','What Comes, Comes','Fallen into the pit; three guests come uninvited. Meet them with respect, and the end is good.','Both meet what comes unbidden; receiving it brings good.'],
+    /* A 等与察 · 审慎 3 */
+    ['A','审慎','履险','愚人逆「崖边风急。先看清脚下，再落第一步。」','履卦九四「履虎尾，愬愬终吉。」','同为脚下有险，戒惧则吉','稳','Treading Danger','Treading on the tiger\'s tail, wary at every step: in the end, good.','Danger underfoot; fear brings good fortune.'],
+    ['A','审慎','豫虑','正义正「秤未平。先称足两端的重量。」','中孚卦初九「虞吉，有它不燕。」','同为事先度量','稳','Weighing Beforehand','Taking thought in advance is good; anything else brings no peace.','Both measure the matter beforehand.'],
+    ['A','审慎','复盘','权杖八逆「箭已偏斜。停一停，校回准头。」','履卦上九「视履考祥，其旋元吉。」','同为回头查验，校准再行','稳','Reviewing the Road','Look back over the road and read its signs; come round full circle and it is greatly good.','Both turn back to check, then correct course.'],
+    /* B 进与止 · 疾进 3 */
+    ['B','疾进','果断即行','愚人正「行囊已轻。此时起步，不问脚下深浅。」','晋卦六五「悔亡，失得勿恤。往吉，无不利。」','同为前往则吉','稳','Decisive, Go Now','Regret fades; do not fret over loss or gain. Going is good; nothing is against it.','Both advance and meet good fortune.'],
+    ['B','疾进','一意向前','战车正「缰已握定。向前，不必回望。」','泰卦初九「拔茅茹，以其汇，征吉。」','同为向前则吉','稳','One Way Forward','Pulling up couch grass, the roots come with it: going out is good.','Both go forward and meet good fortune.'],
+    ['B','疾进','奔驰而前','权杖骑士正「马已扬蹄。此时纵去，势不可收。」','大畜卦九三「良马逐，利艰贞。曰闲舆卫，利有攸往。」','同为疾驰而进','稳','Galloping Ahead','Good horses gallop; gain in hard firmness. Day by day train cart and guard; gain in setting out.','Both gallop forward.'],
+    /* B 进与止 · 坚守 2 */
+    ['B','坚守','恒德','权杖九正「额上有伤。再守一段，墙便不破。」','恒卦六五「恒其德，贞。妇人吉，夫子凶。」','同为持久守正','稳','Constant Virtue','Constant in one\'s character, firm. For a woman, good; for a man, ill.','Both endure and keep upright.'],
+    ['B','坚守','勤勉','星币八正「一锤一凿。日日如此，器自成形。」','乾卦九三「君子终日乾乾，夕惕若，厉无咎。」','同为持续用功','稳','Unremitting Toil','The noble man works without pause by day, and by night is still alert. Danger, but no fault.','Both keep working steadily.'],
+    /* B 进与止 · 休整 2 */
+    ['B','休整','遇险止步','宝剑四正「剑已挂墙。此时不动，是为再动。」','大畜卦初九「有厉，利已。」','同为见险而止','稳','Halting at Danger','There is danger; gain in stopping.','Both stop at the sight of danger.'],
+    ['B','休整','安处不出','权杖四正「门已搭好。进来歇一歇，再赶路。」','节卦初九「不出户庭，无咎。」','同为安处不出','稳','Staying In','Not stepping out of the courtyard: no fault.','Both stay in place and do not go out.'],
+    /* B 进与止 · 已足 1 */
+    ['B','已足','知止','圣杯九正「九杯列前。再要一杯，反觉不足。」','节卦九五「甘节，吉。往有尚。」','同为适度而知止','稳','Knowing Where to Stop','A sweet limitation: good. Going is worthy.','Both are moderate and know where to stop.'],
+    /* C 退与转 · 退守 3 */
+    ['C','退守','当退则退','权杖七逆「杖已乏力。此时撤下，不算败。」','遁卦初六「遁尾，厉。勿用有攸往。」','同为见几而退','稳','Withdrawing in Time','Retreating at the tail: danger. Do not set out.','Both withdraw at the first sign.'],
+    ['C','退守','舍而不往','圣杯八正「八杯留在此地。转身走，才不回头。」','屯卦六三「即鹿无虞，惟入于林中。君子几不如舍，往吝。」','同为舍之则安','稳','Let It Go, Do Not Go','Chasing deer with no guide, one only loses the way in the woods. The noble man reads the moment and lets it go; to press on brings regret.','Both are safe only by letting go.'],
+    ['C','退守','善退','圣杯五逆「背对着门。转身，路才在脚下。」','遁卦九五「嘉遁，贞吉。」','同为退得其所','稳','A Good Withdrawal','A fine retreat: firmness is good.','Both withdraw to the right place.'],
+    /* C 退与转 · 抉择 1 */
+    ['C','抉择','自定去留','权杖国王正「事在己手。自定去留，无须外问。」','乾卦九四「或跃在渊，无咎。」','同为两可而自择','稳','Deciding for Oneself','Now leaping, now staying in the depth; no fault.','Both leave the choice to oneself.'],
+    /* C 退与转 · 自缚 1 */
+    ['C','自缚','悔则解','恶魔逆「锁本无钥。松手，缚自解。」','困卦上六「困于葛藟，于臲卼。曰动悔有悔，征吉。」','同为缚解由己','稳','Loosed by Repentance','Pressed by vines, on unsteady ground. Say: to move is regret, and there is regret; yet setting out is good.','Both are loosed from within.'],
+    /* C 退与转 · 倾覆 1 */
+    ['C','倾覆','倾否','高塔正「裂已见顶。任其倾，倒后才有空地。」','否卦上九「倾否，先否后喜。」','同为倾而后喜','稳','Let It Fall','The closing overturned: first shut, then glad.','Both fall first and are glad after.'],
+    /* C 退与转 · 复元 1 */
+    ['C','复元','安返','星星正「水边有光。守住这一线，夜才短。」','复卦六二「休复，吉。」','同为归而转好','稳','A Safe Return','A quiet return: good.','Both return, and things turn better.'],
+    /* D 人与人 · 求教 1 */
+    ['D','求教','问于蒙','教皇正「阶前有人。问之，可省数年弯路。」','蒙卦六五「童蒙，吉。」','同为下问而受教','稳','Asking the Unlearned','The dark of a child: good.','Both ask below and receive teaching.'],
+    /* D 人与人 · 独处 1 */
+    ['D','独处','独行','隐士正「灯在手中。独行一段，路自明。」','复卦六四「中行独复。」','同为众中独行','稳','Walking Alone','Walking the middle way, one returns alone.','Both walk alone amid others.'],
+    /* D 人与人 · 不对等 1 */
+    ['D','不对等','所比非人','圣杯二逆「一杯满，一杯浅。早已察觉，只是未说。」','比卦六三「比之匪人。」','同为依附错人','稳','Attached to the Wrong One','Drawing near to the wrong man.','Both attach to the wrong person.'],
+    /* D 人与人 · 相应 1 */
+    ['D','相应','相孚','圣杯二正「两杯相对。说出来，对方也正等着。」','比卦初六「有孚比之，无咎。有孚盈缶，终来有它，吉。」','同为彼此有意而相通','稳','Mutual Trust','Draw near with trust: no fault. Trust filled to the brim like a jar; in the end something else arrives: good.','Both mean it, and it reaches the other.'],
+    /* D 人与人 · 给予 1 */
+    ['D','给予','施而不吝','星币六正「秤在中间。给多少、取多少，说清才平。」','井卦上六「井收勿幕，有孚元吉。」','同为与人不吝','稳','Giving Without Stint','The well is drawn from and not covered; with trust, greatly good.','Both give without grudging.'],
+    /* D 人与人 · 合作 1 */
+    ['D','合作','得助','星币三正「石在三人手。一人砌，墙总歪。」','蹇卦九五「大蹇朋来。」','同为独力不支而得众','稳','Receiving Help','Great obstruction, friends come.','Both cannot stand alone and gain a crowd.'],
+    /* D 人与人 · 言语 3 */
+    ['D','言语','缄默','女祭司正「帘幕未启。先听，话音自会浮出。」','坤卦六四「括囊，无咎无誉。」','同为少说为安','稳','Keeping Silent','A sack tied shut: no fault, no praise.','Both are safer saying less.'],
+    ['D','言语','有序','宝剑一正「剑已出鞘。一句话说完，别留半截。」','艮卦六五「艮其辅，言有序，悔亡。」','同为言而有条','稳','Ordered Speech','Still at the jaw, words in order: regret fades.','Both speak in order.'],
+    ['D','言语','夸实','魔术师逆「话说得太满。留一分，日后可圆。」','中孚卦上九「翰音登于天，贞凶。」','同为言过其实则凶','稳','Overstating','The sound of wings climbs to heaven: firmness, but ill.','Both come to harm by overstating.'],
+    /* E 节与减 · 过度 2 */
+    ['E','过度','过刚','权杖王后逆「火太旺。收一收，才不燎到旁人。」','乾卦上九「亢龙有悔。」','同为过则悔','稳','Too Rigid','The dragon flies too high; there will be regret.','Both regret going too far.'],
+    ['E','过度','强而折','宝剑国王逆「钢太硬。弯不下，就先断。」','大过卦九三「栋桡，凶。」','同为刚极则桡','稳','Stiff, and Broken','The ridgepole sags: ill.','Both break when rigidity peaks.'],
+    /* E 节与减 · 减损 3 */
+    ['E','减损','去一得伴','星币二逆「两头都在掉。放下一头，另一头才握得住。」','损卦六三「三人行则损一人，一人行则得其友。」','同为减一员反得其伴','稳','Lose One, Gain a Companion','Three walking together lose one; one walking alone finds a companion.','Both lose one and gain a companion.'],
+    ['E','减损','去病卸负','权杖十逆「担子过重。分几枝出去，才走得远。」','损卦六四「损其疾，使遄有喜，无咎。」','同为卸去负担','稳','Shedding the Burden','Take away his illness; let it be quick, and there is joy. No fault.','Both set the burden down.'],
+    ['E','减损','损己益人','星币四逆「闸开一线。放出去一点，反觉有余。」','损卦上九「弗损益之，无咎，贞吉。利有攸往，得臣无家。」','同为减己以益人','稳','Diminish Self, Benefit Others','Not taking away, one adds: no fault, firmness is good. Gain in setting out; one gains a servant without a house.','Both diminish the self to benefit others.'],
+    /* E 节与减 · 秩序 2 */
+    ['E','秩序','立规','皇帝正「位已定。立规，则众有所循。」','家人卦初九「闲有家，悔亡。」','同为未乱先立规','稳','Setting the Rule','Fences within the house: regret fades.','Both set rules before disorder.'],
+    ['E','秩序','纪律','宝剑国王正「尺在手中。按尺量，才不必每次重议。」','师卦初六「师出以律，否臧凶。」','同为无纪则不立','稳','Discipline','The army sets out under rule; without rule, whatever the outcome, ill.','Both stand or fall by discipline.'],
+  ];
+  /* 断：合参之断。以判据一的处置动词定动作，以判据二的阶段定分寸，两句并置之后归成一句。
+     以小格为键 —— 三十九格互不重复，故 PAIRS 的十字段不必再加长；缺键则不排那一块。 */
+  const CUT = {
+    /* A 等 与 察 */
+    '徘徊不进': ['不进。守正，且立其辅。', 'Do not advance. Keep upright, and set up your supports.'],
+    '守常待时': ['且住。守常无咎。', 'Bide. Keep to the constant, and there is no blame.'],
+    '安处得养': ['安处。不催其成。', 'Rest at ease. Do not hurry the outcome.'],
+    '脱险带伤': ['带伤而行，出险为要。', 'Go bearing wounds; getting clear matters most.'],
+    '来者自来': ['不迎。来者敬受。', 'Do not go out to meet it; receive what comes with respect.'],
+    '履险':     ['戒惧。履之则吉。', 'Be wary. Tread it, and it turns well.'],
+    '豫虑':     ['先度，后动。', 'Measure first; move after.'],
+    '复盘':     ['停步。回头校验。', 'Stop. Turn back and check.'],
+    /* B 进 与 止 */
+    '果断即行': ['行。不计得失。', 'Go. Reckon no gain or loss.'],
+    '一意向前': ['前。不回头。', 'Forward. Do not look back.'],
+    '奔驰而前': ['驰。有所往。', 'Gallop. There is somewhere to go.'],
+    '恒德':     ['守。久而不改。', 'Hold. Long, and unchanged.'],
+    '勤勉':     ['日作夜惕，不辍。', 'Work by day, keep wary by night, without pause.'],
+    '遇险止步': ['止。险在前。', 'Halt. Danger lies ahead.'],
+    '安处不出': ['不出。居其所。', 'Do not go out. Keep to your place.'],
+    '知止':     ['足矣。不必更多。', 'It is enough. Nothing more.'],
+    /* C 退 与 转 */
+    '当退则退': ['退。迟则危。', 'Withdraw. Delay brings danger.'],
+    '舍而不往': ['舍。强往必憾。', 'Let it go. Forcing the way ends in regret.'],
+    '善退':     ['退得其所，吉。', 'Withdraw to the right place: good fortune.'],
+    '自定去留': ['进退皆可，自择其一。', 'Rise or stay, either is blameless; choose one.'],
+    '悔则解':   ['缚由己，解亦由己。', 'Bound by oneself, loosed by oneself.'],
+    '倾否':     ['任其倾。倾而后喜。', 'Let it fall. Joy comes after the fall.'],
+    '安返':     ['归。守此望。', 'Return. Keep to this hope.'],
+    /* D 人 与 人 */
+    '问于蒙':   ['问。下问则吉。', 'Ask. Asking below brings good fortune.'],
+    '独行':     ['独行。众中自守。', 'Walk alone. Keep to yourself amid the crowd.'],
+    '所比非人': ['所比非人，不亲。', 'The wrong one to cling to: do not draw close.'],
+    '相孚':     ['相孚。可以言。', 'Mutual trust: it can be spoken.'],
+    '施而不吝': ['与人勿吝，而心须诚。', 'Give without grudging, but with sincerity.'],
+    '得助':     ['求助。独力不支。', 'Seek help. Alone it will not hold.'],
+    '缄默':     ['缄口。无咎无誉。', 'Close the mouth: no blame, no praise.'],
+    '有序':     ['一次说清，不枝。', 'Say it once, clearly, without branches.'],
+    '夸实':     ['勿把话说成事实。', 'Do not let words pass for facts.'],
+    /* E 节 与 减 */
+    '过刚':     ['收锋。过则有悔。', 'Draw in the edge. Past the mark comes regret.'],
+    '强而折':   ['不强。刚极则桡。', 'Do not force. Rigidity at its peak bends.'],
+    '去一得伴': ['去一，却得其伴。', 'Lose one, and gain a companion.'],
+    '去病卸负': ['卸负。疾去则喜。', 'Set the burden down: the illness goes, and joy.'],
+    '损己益人': ['损己益人，无咎。', 'Diminish yourself to benefit others: no blame.'],
+    '立规':     ['先立规，后治事。', 'Set the rule first; then the work.'],
+    '纪律':     ['无纪不立。', 'Without discipline, nothing stands.'],
+  };
+  const cutOf = p => CUT[p[2]] || ['', ''];
+  const PAIR_FAM = [
+    ['A','等 与 察','Wait &amp; See'],
+    ['B','进 与 止','Advance &amp; Halt'],
+    ['C','退 与 转','Withdraw &amp; Turn'],
+    ['D','人 与 人','With Others'],
+    ['E','节 与 减','Measure &amp; Reduce']
+  ];
+  const MOTIF_EN = {'等待':'Wait', '审慎':'Caution', '疾进':'Advance', '休整':'Rest', '坚守':'Hold', '退守':'Withdraw', '抉择':'Choice', '倾覆':'Overthrow', '复元':'Return', '自缚':'Self-binding', '求教':'Seek Counsel', '独处':'Solitude', '不对等':'Unequal Bond', '相应':'Correspondence', '给予':'Give and Take', '合作':'Collaborate', '言语':'Speech', '过度':'Excess', '减损':'Decrease', '已足':'Enough', '秩序':'Order'};
+  /* 把「宝剑二正「…」」「屯卦初九「…」」拆成 名 / 位 / 句 */
+  function splitLine(s){
+    const i = s.indexOf('「'), j = s.lastIndexOf('」');
+    if(i < 0) return { name: s, tag: '', body: '' };
+    let head = s.slice(0, i).trim(), body = s.slice(i + 1, j), tag = '';
+    const o = head.match(/(正|逆)$/);
+    if(o){ tag = o[1] === '正' ? '正位' : '逆位'; head = head.slice(0, -1); }
+    else {
+      const h = head.match(/^(.+?卦)(.+)$/);
+      if(h){ head = h[1]; tag = h[2]; }
+    }
+    return { name: head, tag, body };
+  }
+  /* 两侧英文：塔罗取 ORACLE 的 upEn/revEn（与原句逐字对应），易经取 h.en 与爻名英译 */
+  const TAROT_BY_NAME = {};
+  (window.TAROT || []).forEach(c => { TAROT_BY_NAME[c.name] = c; });
+  function taroEn(name, pos){
+    const c = TAROT_BY_NAME[name];
+    if(!c) return { name: '', pos: '', body: '' };
+    const o = ORACLE_MAP[c.id] || {};
+    const up = pos === '正位';
+    return { name: c.en || '', pos: up ? 'Upright' : 'Reversed',
+             body: (up ? (o.upEn || c.upEn) : (o.revEn || c.revEn)) || '' };
+  }
+  /* 卦名归一：splitLine 拆出的名字自带「卦」字（丰卦），再拼一次就成了「丰卦卦」 */
+  const hexKey = n => String(n || '').replace(/卦$/, '');
+  function hexEn(hexName, yaoTag){
+    const h = YIJING.find(x => `${x.name}卦` === hexName) || YIJING.find(x => x.name === hexName);
+    if(!h) return { name: '', pos: '' };
+    let idx = -1;
+    for(let k = 0; k < 6; k++){ if(yaoName(h, k) === yaoTag) idx = k; }
+    return { name: h.en || '', pos: idx >= 0 ? yaoNameEn(h, idx) : '' };
+  }
+  function drawPair(){
+    const p = PAIRS[Math.floor(Math.random() * PAIRS.length)];
+    const t = splitLine(p[3]), h = splitLine(p[4]);
+    const te = taroEn(t.name, t.tag), he = hexEn(`${hexKey(h.name)}卦`, h.tag);
+    const c = cutOf(p);
+    return {
+      head: `${p[1]} · ${p[2]}`
+          + `<span class="meta-en">${MOTIF_EN[p[1]] || ''} · ${p[7]}</span>`,
+      html: `<span class="a-pairline"><em>塔 罗 · ${t.name} · ${t.tag}<i>Tarot · ${te.name} · ${te.pos}</i></em>「${t.body}」`
+          + (te.body ? `<b>${te.body}</b>` : '') + `</span>`
+          + `<span class="a-pairline"><em>易 经 · ${h.name} · ${h.tag}<i>I Ching · ${he.name} · ${he.pos}</i></em>「${h.body}」`
+          + `<b>${p[8]}</b></span>`
+          /* 断压在依据之上：先看结论，再看这结论从何而来 */
+          + (c[0] ? `<span class="a-verdict"><span class="av-k">断 · VERDICT</span>`
+                  + `<span class="av-t">${c[0]}</span><i>${c[1]}</i></span>` : '')
+          + `<span class="a-basis">合参依据 · ${p[5]}<i>Basis · ${p[9]}</i></span>`,
+      links: [{ kind: 'tarot', name: t.name, label: '看这张牌', en: 'Card' },
+              { kind: 'hex', hex: `${hexKey(h.name)}卦`, yao: h.tag, label: '看这一卦', en: 'Hexagram' }],
+      share: { book: '合参答案之书', bookEn: 'Cross-referenced Oracle',
+               title: p[2], sub: p[7],
+               body: [ { k: 'label', t: `塔 罗 · ${t.name} · ${t.tag}` },
+                       { k: 'quote', t: `「${t.body}」` },
+                       { k: 'trans', t: te.body },
+                       { k: 'label', t: `易 经 · ${h.name} · ${h.tag}` },
+                       { k: 'quote', t: `「${h.body}」` },
+                       { k: 'trans', t: p[8] },
+                       { k: 'rule' },
+                       { k: 'label', t: '断 · VERDICT' },
+                       { k: 'verdict', t: c[0] },
+                       { k: 'trans', t: c[1] },
+                       { k: 'meta',  t: `合参依据 · ${p[5]}`, en: `Basis · ${p[9]}` } ] }
+    };
+  }
+  let ansMode = 'tarot';
+  /* ---- 全量列举：塔罗 156 句 ---- */
+  function buildOracleList(){
+    const box = el('olist-tarot');
+    if(!box) return;
+    const list = window.TAROT || [];
+    const items = [];
+    list.forEach(c => {
+      const o = ORACLE_MAP[c.id] || {};
+      if(o.up) items.push(`<div class="oitem"><span class="ot"><span class="ot-name">${c.name}<i>${c.en}</i></span><em>正位<i>Upr.</i></em></span>${o.up}${o.upEn?`<span class="oen">${o.upEn}</span>`:''}</div>`);
+      if(o.rev) items.push(`<div class="oitem"><span class="ot"><span class="ot-name">${c.name}<i>${c.en}</i></span><em>逆位<i>Rev.</i></em></span>${o.rev}${o.revEn?`<span class="oen">${o.revEn}</span>`:''}</div>`);
+    });
+    box.innerHTML = `<p class="olist-h"><b>${items.length}</b> 句 · 全量<span class="olist-en">Lines · Full List</span></p><div class="olist">${items.join('')}</div>`;
+  }
+  /* ---- 全量列举：易经 448 条（64 卦辞 + 384 爻） ---- */
+  function buildYijingList(){
+    const box = el('olist-yijing');
+    if(!box) return;
+    const items = [];
+    YIJING.forEach(h => {
+      /* 卦辞卡：与抽签「卦辞断」的那一条对应，列在六爻之前 */
+      items.push(`<div class="oitem oitem-text"><span class="ot"><span class="ot-name">${h.name} · ${h.full}<i>${h.en}</i></span><em>卦辞<i>Judgement</i></em></span>「${h.text}」${h.textEn ? `<span class="oen">${h.textEn}</span>` : ''}${h.textRead ? `<span class="or">${h.textRead}</span>` : ''}</div>`);
+      (h.yao || []).forEach((y, i) => {
+        const tag = yaoName(h, i);
+        const r = (h.yaoRead || [])[i] || '';
+        const e = (h.yaoEn || [])[i] || '';
+        items.push(`<div class="oitem"><span class="ot"><span class="ot-name">${h.name} · ${h.full}<i>${h.en}</i></span><em>${tag}<i>${yaoNameEn(h, i)}</i></em></span>「${y}」${e ? `<span class="oen">${e}</span>` : ''}${r ? `<span class="or">${r}</span>` : ''}</div>`);
+      });
+    });
+    box.innerHTML = `<p class="olist-h"><b>${items.length}</b> 条 · 全量<span class="olist-en">Judgements &amp; Lines · Full List</span></p><div class="olist">${items.join('')}</div>`;
+  }
+  /* ---- 全量列举：合参 39 组 ---- */
+  function buildPairList(){
+    const box = el('olist-pair');
+    if(!box) return;
+    const parts = [];
+    PAIR_FAM.forEach(fam => {
+      const rows = PAIRS.filter(p => p[0] === fam[0]);
+      if(!rows.length) return;
+      parts.push(`<div class="pgroup">${fam[0]} · ${fam[1]}<em>${fam[2]} · ${rows.length}</em></div>`);
+      parts.push('<div class="olist oplist">' + rows.map(p => {
+        const t = splitLine(p[3]), h = splitLine(p[4]);
+        const te = taroEn(t.name, t.tag);
+        const c = cutOf(p);
+        return `<div class="pcard">`
+          + `<div class="pc-top"><span class="pc-name">${p[2]}<i>${p[7]}</i></span></div>`
+          + `<div class="pc-row"><span class="pc-tag">塔</span><span class="pc-txt">`
+          + `<button class="pc-open" data-kind="tarot" data-name="${t.name}">${t.name} · ${t.tag}</button>「${t.body}」`
+          + (te.body ? `<span class="pc-en">${te.body}</span>` : '') + `</span></div>`
+          + `<div class="pc-row"><span class="pc-tag">易</span><span class="pc-txt">`
+          + `<button class="pc-open" data-kind="hex" data-hex="${hexKey(h.name)}卦" data-yao="${h.tag}">${h.name} · ${h.tag}</button>「${h.body}」`
+          + `<span class="pc-en">${p[8]}</span></span></div>`
+          + (c[0] ? `<p class="pc-cut"><span class="pc-cut-k">断</span>${c[0]}`
+                  + `<span class="pc-cut-en">${c[1]}</span></p>` : '')
+          + `<p class="pc-basis">${p[5]}</p></div>`;
+      }).join('') + '</div>');
+    });
+    box.innerHTML = `<p class="olist-h"><b>${PAIRS.length}</b> 组 · 全量<span class="olist-en">Pairs · Full List</span></p>` + parts.join('');
+  }
+  const ANS_MODES = {
+    tarot: { t:'塔罗答案之书', en:'Tarot Oracle',
+      lead:'七十八张，各分正位、逆位。',
+      len:'78 cards, each upright or reversed.' },
+    yijing: { t:'易经答案之书', en:'I Ching Oracle',
+      lead:'六十四卦，三变成爻。',
+      len:'64 hexagrams; three changes make a line.' },
+    pair: { t:'合参答案之书', en:'Cross-referenced Oracle',
+      lead:'三十九组，塔罗一条，易经一条，另给一断。',
+      len:'39 pairs: one tarot line, one I Ching line, and a verdict.' }
+  };
+  document.querySelectorAll('.chip[data-a]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-a]').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      ansMode = b.dataset.a;
+      const m = ANS_MODES[ansMode] || ANS_MODES.tarot;
+      el('askTitle').innerHTML = `${m.t}<span class="a-en">${m.en}</span>`;
+      el('askLead').innerHTML = `${m.lead}<span class="lead-en">${m.len}</span>`;
+      ['tarot','yijing','pair'].forEach(k => {
+        el('howto-' + k).classList.toggle('hidden', ansMode !== k);
+        el('olist-' + k).classList.toggle('hidden', ansMode !== k);
+      });
+      el('ansTxt').innerHTML = '';
+      el('ansMeta').textContent = '';
+      el('ansLinks').innerHTML = '';
+      lastRes = null;
+      el('askQ').textContent = '';
+      el('askQ').classList.remove('show');
+      el('answer').classList.remove('show');
+    });
+  });
+  function doDraw(){
+    const q = (el('question').textContent || '').trim();
+    if(!q){
+      el('askQ').innerHTML = '所问为空，未出签。<span class="q-en">No question entered; nothing is drawn.</span>';
+      el('askQ').classList.add('show');
+      el('question').focus();
+      return;
+    }
+    const r = ansMode === 'yijing' ? drawYijing() : ansMode === 'pair' ? drawPair() : drawTarot();
+    /* 所问一并带进分享图：图里自成一条记录（问 + 签 + 时间），日后翻看不至失据 */
+    if(r && r.share) r.share.q = q;
+    const box = el('answer');
+    box.classList.remove('show');
+    el('askQ').textContent = `问：${q}`;
+    el('askQ').classList.add('show');
+    lastRes = r;
+    setTimeout(() => {
+      el('ansTxt').innerHTML = r.html;
+      el('ansMeta').innerHTML = r.head;
+      el('ansLinks').innerHTML = (r.links || []).map(l =>
+        `<button class="ans-link" data-kind="${l.kind}"`
+        + (l.name ? ` data-name="${l.name}"` : '')
+        + (l.hex ? ` data-hex="${l.hex}" data-yao="${l.yao || ''}"` : '')
+        + `>${l.label}<span>${l.en}</span></button>`).join('')
+        + `<button class="ans-link" data-kind="share">存 图<span>Save</span></button>`;
+      box.classList.add('show');
+    }, 200);
+  }
+  let lastRes = null;
+  el('ansLinks').addEventListener('click', e => {
+    const b = e.target.closest('.ans-link');
+    if(!b) return;
+    const k = b.dataset.kind;
+    if(k === 'tarot') openDetail('tarot', b.dataset.name);
+    else if(k === 'hex') openDetail('hex', b.dataset.hex, b.dataset.yao);
+    else if(k === 'share' && lastRes) safeShare(lastRes);
+  });
+  el('drawBtn').addEventListener('click', doDraw);
+  el('question').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); doDraw(); } });
+
+  /* ============ 绑定 ============ */
+  el('olist-pair').addEventListener('click', e => {
+    const b = e.target.closest('.pc-open');
+    if(!b) return;
+    if(b.dataset.kind === 'tarot') openDetail('tarot', b.dataset.name);
+    else openDetail('hex', b.dataset.hex, b.dataset.yao);
+  });
+  document.querySelectorAll('.chip[data-f]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-f]').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); filter = b.dataset.f; renderTarot();
+    });
+  });
+  document.querySelectorAll('.chip[data-g]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-g]').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); gf = b.dataset.g; renderYijing();
+    });
+  });
+  el('q').addEventListener('input', e => { capLen(e.target); q = e.target.textContent.trim(); renderTarot(); });
+  el('qy').addEventListener('input', e => { capLen(e.target); gq = e.target.textContent.trim(); renderYijing(); });
+  el('question').addEventListener('input', e => capLen(e.target));
+  /* 三个可编辑框只收纯文本：粘贴富文本会带进标签，既破版式，也可能被 onerror 之类执行 */
+  /* 长度上限：所问 / 搜索最长 60 字，超出截断并提示，避免版式被撑破 */
+  const MAX_LEN = 60;
+  function capLen(node){
+    if(!node) return;
+    const t = node.textContent || '';
+    if(t.length > MAX_LEN){
+      node.textContent = t.slice(0, MAX_LEN);
+      const r = document.createRange(); r.selectNodeContents(node);
+      const s = document.getSelection && document.getSelection();
+      if(s){ s.removeAllRanges(); s.addRange(r); s.collapseToEnd(); }
+      notice('最多输入 60 字', 'Up to 60 characters');
+    }
+  }
+  ['q','qy','question'].forEach(id => {
+    el(id).addEventListener('paste', e => {
+      const cd = e.clipboardData || window.clipboardData;
+      if(!cd) return;
+      const node = e.target;
+      const cur = node.textContent || '';
+      const remain = MAX_LEN - cur.length;
+      let txt = String(cd.getData('text/plain') || '').replace(/\s+/g, ' ').trim();
+      e.preventDefault();
+      if(!txt) return;
+      if(txt.length > remain){
+        txt = txt.slice(0, Math.max(0, remain));
+        if(remain > 0){ document.execCommand('insertText', false, txt); }
+        notice('最多输入 60 字', 'Up to 60 characters');
+      } else {
+        document.execCommand('insertText', false, txt);
+      }
+    });
+  });
+
+  renderTarot(); renderYijing();
+  buildOracleList(); buildYijingList(); buildPairList();
+})();
+</script>
+</body>
+</html>

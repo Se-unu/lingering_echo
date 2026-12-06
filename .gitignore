@@ -1,0 +1,22 @@
+# ---------- 部署产物 ----------
+_dist/
+
+# ---------- 不发布的本地底稿 ----------
+# 回滚快照
+*.before_*
+*.before
+*.bak
+# _sources/ 下的来源材料
+_sources/wilhelm/
+_sources/pdf_pages.json
+_sources/对照表.md
+_sources/易经英文卦名对照表.md
+# 一份释义全文
+_sources/tarot_shiyi.html
+_sources/tarot_shiyi.txt
+
+# ---------- 杂物 ----------
+_audit.txt
+.DS_Store
+Thumbs.db
+node_modules/
